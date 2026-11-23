@@ -3866,5 +3866,315 @@ higher-order radial terms are needed.
 \textbf{End of lecture 18}
 \end{center}
 
+\newpage
+\noindent\underline{\S 5.7\quad Bifurcations of periodic orbits}
+
+\medskip
+\noindent These global bifurcations change the structure of the flow
+and cannot in general be determined by a local Taylor expansion at a
+fixed point.
+
+\medskip
+\noindent\underline{Saddle-node bifurcation of periodic orbits.}
+Consider the polar system
+\[
+\dot r=\mu r+r^3-r^5,\qquad \dot\theta=\omega+br^4.
+\]
+Near $\mu=-1/4$, the nonzero roots of the radial equation satisfy
+$r^2=(1\pm\sqrt{1+4\mu})/2$. Assuming the angular velocity is nonzero
+near the critical radius, these roots correspond to periodic orbits.
+For $\mu<-1/4$ there are no positive roots. At $\mu=-1/4$,
+\[
+\dot r=-r\left(r^2-\frac12\right)^2,
+\]
+so the two roots meet at $r=1/\sqrt{2}$. For $\mu>-1/4$ close to
+the bifurcation, the inner orbit is unstable and the outer orbit
+is stable. Indeed, $\dot r$ is positive between the two radii and
+negative just outside them.
+\begin{center}
+\includegraphics[width=.90\textwidth]{lecture19/cycle-fold-radial.png}\\[4pt]
+\includegraphics[width=.88\textwidth]{lecture19/cycle-fold-portraits.png}\\
+{\footnotesize Source: Lecture19.pdf, p.~1 (radial dynamics and phase portraits).}
+\end{center}
+
+\newpage
+\noindent\underline{Saddle-node bifurcation on a periodic orbit.}
+Consider
+\[
+\dot r=r(1-r^2),\qquad \dot\theta=\mu-\sin\theta
+\]
+near $\mu_c=1$. The circle $r=1$ is invariant and radially
+attracting. For $\mu>1$ it is a periodic orbit. Its period is
+\[
+T=\int_0^{2\pi}\frac{d\theta}{\mu-\sin\theta}
+=\frac{2\pi}{\sqrt{\mu^2-1}}
+\sim \frac{\sqrt{2}\pi}{\sqrt{\mu-1}}
+\qquad (\mu\downarrow1).
+\]
+The time is dominated by the slow passage near $\theta=\pi/2$.
+At $\mu=1$ there is a saddle-node on the circle. For $\mu<1$ close
+to one, the two solutions of $\sin\theta=\mu$ give a stable node
+and a saddle. This is also called an \emph{infinite-period bifurcation}.
+\begin{center}
+\includegraphics[width=.76\textwidth]{lecture19/infinite-period.png}\\
+{\footnotesize Source: Lecture19.pdf, p.~2 (phase portraits near $\mu=1$).}
+\end{center}
+
+\noindent\underline{Homoclinic bifurcation.}
+Consider
+\[
+\dot x=y,\qquad \dot y=x-x^2+\mu y.
+\]
+The origin is a saddle since the determinant of its Jacobian is $-1$.
+For $\mu=0$ the system is Hamiltonian with
+\[
+H(x,y)=\frac{y^2}{2}-\frac{x^2}{2}+\frac{x^3}{3}.
+\]
+The level $H=0$ contains a homoclinic loop based at the origin,
+turning at $(3/2,0)$. Inside the loop there is a family of periodic
+orbits about the centre $(1,0)$. For $\mu<0$, $(1,0)$ is stable, and
+for $\mu>0$ it is unstable. For either sign of nonzero $\mu$, the
+divergence equals $\mu$ everywhere, so the divergence test rules
+out periodic orbits.
+\begin{center}
+\includegraphics[width=.72\textwidth]{lecture19/homoclinic-orbit.png}\\
+{\footnotesize Source: Lecture19.pdf, p.~2 (homoclinic loop and its breakup).}
+\end{center}
+
+\newpage
+\section*{6. Maps}
+
+\noindent A map gives a discrete-time evolution
+\[
+\mathbf x_{n+1}=\mathbf F(\mathbf x_n),
+\]
+where $\mathbf F$ maps points of a state space in $\mathbb R^d$
+back into that space. Maps arise by discretizing ODEs, in systems
+with discrete timing such as those in economics and electronics,
+and by sampling continuous flows on lower-dimensional sections,
+as in a Poincar\'e map. They provide a simple setting for studying
+chaos.
+\begin{center}
+\includegraphics[width=.44\textwidth]{lecture19/poincare-map.png}\\
+{\footnotesize Source: Lecture19.pdf, p.~3 (Poincar\'e map).}
+\end{center}
+
+\noindent\underline{\S 6.1\quad Examples of maps}
+
+\medskip
+\noindent\underline{(i) Logistic map.}
+The map $x_{n+1}=F(x_n)=\mu x_n(1-x_n)$ sends $[0,1]$ into
+itself for $0\le\mu\le4$. Its fixed points are intersections of the
+graph of $F$ with the diagonal. The nonzero fixed point
+$1-1/\mu$ lies in $[0,1]$ for $\mu>1$, when $F'(0)=\mu>1$.
+To draw a cobweb, move vertically from the diagonal to the graph
+to obtain the next iterate, then horizontally back to the diagonal.
+The cobweb shows how iterates approach or leave a fixed point.
+\begin{center}
+\includegraphics[width=.36\textwidth]{lecture19/logistic-cobweb.png}\\
+{\footnotesize Source: Lecture19.pdf, p.~3 (logistic-map cobweb).}
+\end{center}
+
+\newpage
+\noindent\underline{(ii) Tent map.}
+For $0\le\mu\le2$ and $x_n\in[0,1]$, set
+\[
+x_{n+1}=
+\begin{cases}
+\mu x_n, & 0\le x_n\le \frac12,\\
+\mu(1-x_n), & \frac12<x_n\le1.
+\end{cases}
+\]
+For $\mu>1$ the map has a nonzero fixed point
+$x=\mu/(1+\mu)$. At $\mu=1$, every point on the left branch
+is fixed.
+
+\medskip
+\noindent\underline{(iii) Rotation map.}
+On the circle $\mathbb R/\mathbb Z$, let
+$x_{n+1}=x_n+\omega\pmod{1}$. If $\omega=p/q$ is rational in
+lowest terms, every point has period $q$. For irrational $\omega$
+all orbits are aperiodic.
+\begin{center}
+\includegraphics[width=.32\textwidth]{lecture19/tent-map.png}\hspace{.08\textwidth}
+\includegraphics[width=.30\textwidth]{lecture19/rotation-map.png}\\
+{\footnotesize Source: Lecture19.pdf, p.~4 (tent and rotation maps).}
+\end{center}
+
+\noindent\underline{(iv) Sawtooth map (Bernoulli shift).}
+On $[0,1)$ the map is $x_{n+1}=2x_n\pmod{1}$. Writing
+$x_n=(0.a_1a_2a_3\ldots)_2$ with $a_j\in\{0,1\}$, the next
+iterate is $(0.a_2a_3a_4\ldots)_2$. The map shifts the binary
+digits one place to the left and discards the first digit. For
+dyadic rationals use the terminating binary expansion.
+\begin{itemize}
+\item A dyadic rational eventually reaches zero.
+\item A rational with odd denominator in lowest terms is periodic.
+A rational whose reduced denominator has both a power of two and an
+odd factor greater than one is eventually periodic. Each iteration
+removes one factor of two until the denominator is odd.
+\item An irrational starting value is aperiodic. A repeated iterate
+would imply $(2^n-2^m)x_0\in\mathbb Z$ for some $n>m$.
+\end{itemize}
+The Bernoulli shift is a prototype of chaotic dynamics.
+\begin{center}
+\includegraphics[width=.28\textwidth]{lecture19/bernoulli-shift.png}\\
+{\footnotesize Source: Lecture19.pdf, p.~4 (Bernoulli shift).}
+\end{center}
+
+\newpage
+\noindent\underline{(v) Baker map.}
+On the unit square $[0,1)^2$ the two-dimensional map is
+\[
+x_{n+1}=2x_n\pmod{1},\qquad
+y_{n+1}=
+\begin{cases}
+\frac12y_n, & 0\le x_n<\frac12,\\
+\frac12(y_n+1), & \frac12\le x_n<1.
+\end{cases}
+\]
+The map stretches horizontally, compresses vertically, then cuts
+the rectangle into two halves and stacks them. In the displayed
+formula the left half goes to the bottom and the right half goes
+to the top. The source sketch illustrates the same operations
+with the stacking order reversed.
+\begin{center}
+\includegraphics[width=.69\textwidth]{lecture19/baker-map.png}\\
+{\footnotesize Source: Lecture19.pdf, p.~5 (stretching, cutting and stacking).}
+\end{center}
+
+\noindent\underline{\S 6.2\quad Fixed points, cycles and stability}
+
+\medskip
+\noindent For the map $\mathbf x_{n+1}=\mathbf F(\mathbf x_n)$, write
+$\mathbf F^k$ for the $k$-fold iterate, with $\mathbf F^0$ the
+identity.
+\begin{itemize}
+\item A \emph{fixed point} satisfies $\mathbf F(\mathbf x_0)=\mathbf x_0$.
+\item A point has \emph{period $N$} if $\mathbf F^N(\mathbf x_0)=\mathbf x_0$
+and $\mathbf F^k(\mathbf x_0)\ne\mathbf x_0$ for $1\le k<N$.
+Its \emph{$N$-cycle} is
+$\{\mathbf x_0,\mathbf F(\mathbf x_0),\ldots,\mathbf F^{N-1}(\mathbf x_0)\}$.
+\item A set $\Lambda$ is \emph{forward invariant} if
+$\mathbf F(\Lambda)\subseteq\Lambda$, where
+$\mathbf F(\Lambda)=\{\mathbf F(\mathbf x):\mathbf x\in\Lambda\}$.
+\item The \emph{forward orbit} of $\mathbf x$ is
+$\mathcal O^+(\mathbf x)=\{\mathbf F^n(\mathbf x):n\ge0\}$.
+A backward orbit is obtained by iterating the inverse when it exists.
+\item The definitions of Lyapunov, quasi-asymptotic and asymptotic
+stability for invariant sets carry over from flows by taking time
+to be the integer iterate $n$.
+\item An \emph{attractor} is an asymptotically stable invariant set
+with no proper nonempty subset having the same properties.
+\end{itemize}
+\begin{center}
+\textbf{End of lecture 19}
+\end{center}
+
+\newpage
+\noindent\underline{Stability of a fixed point.}
+Let $\mathbf x_0$ be a fixed point and set
+$\mathbf y_n=\mathbf x_n-\mathbf x_0$. If $\mathbf F$ is smooth,
+then
+\[
+\mathbf x_0+\mathbf y_{n+1}
+=\mathbf F(\mathbf x_0+\mathbf y_n)
+=\mathbf F(\mathbf x_0)+A\mathbf y_n+O(\|\mathbf y_n\|^2),\qquad
+A_{ij}=\left.\frac{\partial F_i}{\partial x_j}\right|_{\mathbf x_0}.
+\]
+Thus $\mathbf y_{n+1}=A\mathbf y_n$ to linear order. The fixed
+point is asymptotically stable if every eigenvalue of $A$ has
+$|\lambda|<1$, and unstable if any eigenvalue has $|\lambda|>1$.
+It is non-hyperbolic if any eigenvalue has $|\lambda|=1$.
+
+\medskip
+\noindent In one dimension there is a single multiplier
+$\lambda=F'(x_0)$. For $\lambda>0$, nearby iterates remain on the
+same side of the fixed point while they stay local. For $\lambda<0$
+they alternate sides. The magnitude $|\lambda|$ determines
+convergence or divergence when $|\lambda|\ne1$.
+\begin{center}
+\includegraphics[width=.91\textwidth]{lecture20/fixed-point-stability.png}\\
+{\footnotesize Source: Lecture20.pdf, p.~2 (cobwebs for stable and unstable fixed points).}
+\end{center}
+
+\noindent\underline{Stability of an $N$-cycle.}
+A point $x_0$ on an $N$-cycle is a fixed point of $G=F^N$.
+In one dimension, by the chain rule,
+\[
+G'(x_0)=F'(x_{N-1})F'(x_{N-2})\cdots F'(x_1)F'(x_0),
+\qquad x_j=F^j(x_0).
+\]
+This product is independent of the starting point on the cycle.
+The cycle is asymptotically stable if $|G'(x_0)|<1$ and unstable
+if $|G'(x_0)|>1$.
+
+\newpage
+\noindent\underline{\S 6.3\quad Bifurcations of one-dimensional maps}
+
+\medskip
+\noindent For $x_{n+1}=F(x_n;\mu)$, the multiplier at a fixed point
+$x_0$ is $F_x(x_0;\mu)$. A local fixed-point bifurcation can occur
+at the non-hyperbolic values $\lambda=\pm1$. Shift coordinates so
+that the critical fixed point is $x=0$ and the critical parameter
+is $\mu=0$. Then $F(0;0)=0$ and $F_x(0;0)=\pm1$.
+
+\medskip
+\noindent For $\lambda=1$, the Taylor expansion near $(0,0)$ is
+\[
+\begin{aligned}
+F(x;\mu)=x
+ &+F_\mu\mu+\frac12F_{xx}x^2+F_{x\mu}x\mu+\frac12F_{\mu\mu}\mu^2\\
+ &+\frac16F_{xxx}x^3+
+ O\!\left(|x|^2|\mu|+|x|\mu^2+|\mu|^3+|x|^4\right),
+\end{aligned}
+\]
+where all derivatives shown are evaluated at $(0,0)$.
+The cases below depend on which coefficients vanish.
+
+\medskip
+\noindent\underline{(i) Saddle-node.}
+In the generic case $F_\mu F_{xx}\ne0$. Retaining the leading
+terms $x+F_\mu\mu+\tfrac12F_{xx}x^2$ and rescaling variables gives
+the normal form
+\[
+x_{n+1}=x_n+\mu-x_n^2.
+\]
+There are no fixed points for $\mu<0$, one double fixed point at
+$\mu=0$, and two at $x=\pm\sqrt{\mu}$ for $\mu>0$. The multiplier
+is $1-2x$, so near the bifurcation the positive branch is stable
+and the negative branch unstable. Compare the fixed-point branches
+with the saddle-node for $\dot x=\mu-x^2$.
+\begin{center}
+\includegraphics[width=.86\textwidth]{lecture20/map-saddle-node.png}\\[3pt]
+\includegraphics[width=.31\textwidth]{lecture20/map-saddle-node-branches.png}\\
+{\footnotesize Source: Lecture20.pdf, p.~4 (map graphs and saddle-node branches).}
+\end{center}
+
+\newpage
+\noindent\underline{(ii) Transcritical.}
+Suppose $F(0;\mu)=0$ for all sufficiently small $\mu$. The pure
+parameter terms vanish and the leading terms are
+\[
+F(x;\mu)=x+\frac12 F_{xx}(0;0)x^2+F_{x\mu}(0;0)x\mu
++O((|x|+|\mu|)^3).
+\]
+For $F_{xx}(0;0)<0$ and $F_{x\mu}(0;0)>0$, rescaling gives
+the normal form
+\[
+x_{n+1}=x_n-x_n(x_n-\mu).
+\]
+The fixed points $x=0$ and $x=\mu$ have multipliers $1+\mu$ and
+$1-\mu$, respectively. For small negative $\mu$ the zero branch
+is stable and the other branch is unstable. For small positive
+$\mu$ the stabilities are reversed.
+\begin{center}
+\includegraphics[width=.90\textwidth]{lecture20/map-transcritical.png}\\
+{\footnotesize Source: Lecture20.pdf, p.~4 (exchange of stability in the transcritical bifurcation).}
+\end{center}
+\begin{center}
+\textbf{End of lecture 20}
+\end{center}
+
 \end{document}
 

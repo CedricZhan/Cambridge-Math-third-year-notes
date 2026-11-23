@@ -3945,6 +3945,15 @@ expectation given $Z$. Taking its expectation gives
         {\sqrt{\operatorname{Var}(X\mid Z)\operatorname{Var}(Y\mid Z)}}.
 \end{aligned}
 \]
+\[
+\begin{aligned}
+\mathbb E[R_{X\mid Z}R_{Y\mid Z}]
+&=\mathbb E[\mathbb E[R_{X\mid Z}R_{Y\mid Z}\mid Z]]\\
+&=\mathbb E[\operatorname{Cov}(X,Y\mid Z)]\\
+&=\operatorname{Cov}(X,Y\mid Z)\\
+&=\mathbb E[R_{X\mid Z}R_{Y\mid Z}\mid Z]
+\end{aligned}
+\]
 In particular, conditional independence implies $\rho_{XY\mid Z}=0$
 in the Gaussian model.
 
@@ -4058,6 +4067,201 @@ this case can be nonzero.
 
 \begin{center}
 \textbf{End of lecture 18}
+\end{center}
+
+\subsection*{3. Principal Component Analysis}
+
+Let $X\in\mathbb R^p$ be a random vector with $\mathbb E X=0$ and
+covariance matrix $\Sigma=\operatorname{Var}(X)$. Since $\Sigma$ is
+symmetric and positive semidefinite, it has the eigendecomposition
+\[
+\Sigma=V\Lambda V^{\mathsf T}=\sum_{i=1}^p\lambda_i v_i v_i^{\mathsf T},
+\qquad
+\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_p),
+\]
+where $V=(v_1,\ldots,v_p)$ is orthogonal and
+$\lambda_1\geq\lambda_2\geq\cdots\geq\lambda_p\geq 0$.
+
+The first eigenvector $v_1$ is a unit vector that maximises
+$\operatorname{Var}(w^{\mathsf T}X)$ over all unit vectors $w$.
+Indeed, write $w=V\alpha=\sum_{i=1}^p\alpha_i v_i$. Since $V$ is
+orthogonal, $\sum_{i=1}^p\alpha_i^2=1$. Then
+\[
+\begin{aligned}
+\operatorname{Var}(w^{\mathsf T}X)
+&=w^{\mathsf T}\Sigma w
+=\alpha^{\mathsf T}V^{\mathsf T}V\Lambda V^{\mathsf T}V\alpha\\
+&=\sum_{i=1}^p\alpha_i^2\lambda_i
+\leq\lambda_1.
+\end{aligned}
+\]
+The upper bound is attained by taking $\alpha_1=1$ and
+$\alpha_i=0$ for $i\geq 2$. If $p\geq2$ and $\lambda_1>\lambda_2$, the only
+maximising unit vectors are $v_1$ and $-v_1$. Similarly, when $w$
+is required to be orthogonal to $v_1,\ldots,v_{k-1}$, the first
+$k-1$ coefficients vanish. The maximum is then $\lambda_k$, attained
+at $w=v_k$.
+
+\medskip
+\noindent\underline{PCA.}\quad Suppose $X_1,\ldots,X_n$ are iid
+copies of $X$. Write $\bar X=n^{-1}\sum_{i=1}^n X_i$.
+\begin{enumerate}
+    \item Form the sample covariance matrix
+    \[
+    \hat\Sigma=\frac{1}{n}\sum_{i=1}^n
+    (X_i-\bar X)(X_i-\bar X)^{\mathsf T}.
+    \]
+    \item Find its eigendecomposition
+    \[
+    \hat\Sigma=\hat V\operatorname{diag}(\hat\lambda_1,\ldots,\hat\lambda_p)
+    \hat V^{\mathsf T},
+    \qquad \hat\lambda_1\geq\cdots\geq\hat\lambda_p.
+    \]
+    \item Visualise the top $k$ eigenvectors
+    $\hat v_1,\ldots,\hat v_k$, where $1\leq k\leq p$.
+    \begin{center}
+    \includegraphics[width=0.31\textwidth]{figures/principles-of-statistics/lecture19-pca-directions.png}
+    \end{center}
+    \item Compress each $X_i\in\mathbb R^p$ to $k$ coordinates by taking
+    \[
+    \hat u_i=
+    \begin{pmatrix}
+    \hat v_1^{\mathsf T}\\
+    \vdots\\
+    \hat v_k^{\mathsf T}
+    \end{pmatrix}X_i\in\mathbb R^k.
+    \]
+    Applying the same projection to $X_i-\bar X$ gives centred scores.
+\end{enumerate}
+
+\section*{IV. Nonparametric Inference \& Monte Carlo Methods}
+
+\subsection*{1. Bootstrap \& Resampling}
+
+Let $X_1,\ldots,X_n$ be an iid sample and let
+$T_n=T(X_1,\ldots,X_n)$ be an estimator of a parameter $\theta$.
+
+\medskip
+\noindent\underline{Problem.}\quad For a complex statistic $T$, its
+asymptotic distribution, mean squared error or bias may be difficult to
+characterise analytically.
+
+\medskip
+\noindent\underline{Idea.}\quad Construct artificial samples from the
+observed data and evaluate $T$ on them to study its sampling behaviour.
+\begin{itemize}
+    \item Consider all datasets formed by leaving out one observation.
+    \item Resample $n$ observations with replacement from $X_1,\ldots,X_n$.
+\end{itemize}
+
+\subsubsection*{Jackknife}
+
+For $i=1,\ldots,n$, let
+\[
+T_{(-i)}=T(X_1,\ldots,X_{i-1},X_{i+1},\ldots,X_n).
+\]
+The \underline{jackknife bias estimator} is
+\[
+\tilde B_n=(n-1)\left(\frac{1}{n}\sum_{i=1}^n T_{(-i)}-T_n\right).
+\]
+The \underline{bias-corrected jackknife estimator} is
+\[
+\tilde T_{\mathrm{Jack}}=T_n-\tilde B_n
+=nT_n-\frac{n-1}{n}\sum_{i=1}^n T_{(-i)}.
+\]
+
+\medskip
+\noindent\underline{Prop 1.}\quad Suppose the bias of $T_n$ is
+\[
+B_n=\mathbb E_\theta T_n-\theta=\frac{a}{n}+\frac{b}{n^2}+r_n
+\]
+with $r_n=O(n^{-3})$. Then
+$\mathbb E_\theta\tilde T_{\mathrm{Jack}}-\theta=O(n^{-2})$.
+
+\medskip
+\noindent\underline{Proof.}\quad Each leave-one-out dataset consists of
+$n-1$ iid observations, so $\mathbb E_\theta T_{(-i)}=\theta+B_{n-1}$.
+Thus
+\[
+\begin{aligned}
+\mathbb E_\theta\tilde T_{\mathrm{Jack}}-\theta
+&=n(\theta+B_n)-(n-1)(\theta+B_{n-1})-\theta\\
+&=nB_n-(n-1)B_{n-1}\\
+&=\frac{b}{n}-\frac{b}{n-1}+nr_n-(n-1)r_{n-1}\\
+&=-\frac{b}{n(n-1)}+nr_n-(n-1)r_{n-1}
+=O(n^{-2}).
+\end{aligned}
+\]
+\hfill$\square$
+
+\medskip
+\noindent\underline{Remark.}\quad The $O(n^{-2})$ conclusion requires
+control of the difference $nr_n-(n-1)r_{n-1}$. The board's assumption
+$r_n=o(n^{-2})$ alone gives $o(n^{-1})$ for the corrected bias.
+
+\medskip
+\noindent\underline{Ex.}\quad Suppose $\mathbb E_\theta X_1=\mu$,
+$\Sigma=\operatorname{Var}(X_1)$ is finite, $\theta=g(\mu)$ and
+$T_n=g(\bar X_n)$ for a twice continuously differentiable scalar-valued
+function $g$. By Taylor expansion, for $\tilde X$ on the segment
+from $\mu$ to $\bar X_n$,
+\[
+\begin{aligned}
+B_n
+&=\mathbb E_\theta\bigl[g(\bar X_n)-g(\mu)\bigr]\\
+&=\mathbb E_\theta\left[
+\nabla g(\mu)^{\mathsf T}(\bar X_n-\mu)
++\tfrac12(\bar X_n-\mu)^{\mathsf T}\nabla^2g(\tilde X)(\bar X_n-\mu)
+\right].
+\end{aligned}
+\]
+The linear term has expectation zero. If $\nabla^2 g\preceq M$
+along the segment, then
+\[
+\begin{aligned}
+B_n
+&\leq \tfrac12\mathbb E_\theta
+\bigl[(\bar X_n-\mu)^{\mathsf T}M(\bar X_n-\mu)\bigr]\\
+&=\tfrac12\operatorname{tr}\!\bigl(M\operatorname{Var}(\bar X_n)\bigr)
+=\frac{1}{2n}\operatorname{tr}(M\Sigma).
+\end{aligned}
+\]
+With the two-sided bound $-M\preceq\nabla^2 g\preceq M$, this gives
+$|B_n|\leq\operatorname{tr}(M\Sigma)/(2n)$. The expansion in Prop 1
+requires higher-order control.
+
+\medskip
+\noindent\underline{Mean squared error and confidence intervals.}\quad
+The mean squared error decomposes as
+\[
+\operatorname{MSE}_\theta(\tilde T_{\mathrm{Jack}})
+=\underbrace{\bigl(\mathbb E_\theta\tilde T_{\mathrm{Jack}}-\theta\bigr)^2}
+_{\text{bias squared}}
++\operatorname{Var}_\theta(\tilde T_{\mathrm{Jack}}).
+\]
+Under Prop 1 the squared bias is $O(n^{-4})$, while the variance is
+typically $O(n^{-1})$ in regular settings. The jackknife variance
+estimate is
+\[
+\hat V_{\mathrm{Jack}}
+=\frac{n-1}{n}\sum_{i=1}^n
+\left(T_{(-i)}-\frac{1}{n}\sum_{j=1}^n T_{(-j)}\right)^2.
+\]
+With asymptotic normality and a consistent standard error at the
+appropriate scale, an approximate $(1-\alpha)$ confidence interval is
+\[
+\tilde T_{\mathrm{Jack}}\ \pm\
+z_{1-\alpha/2}\sqrt{\hat V_{\mathrm{Jack}}},
+\]
+where $z_{1-\alpha/2}$ is the standard normal quantile. Under the
+appropriate smoothness and moment conditions for estimating $g(\mu)$
+with $g(\bar X_n)$, and when
+$\nabla g(\mu)^{\mathsf T}\Sigma\nabla g(\mu)>0$, the jackknife
+standard error is asymptotically equivalent to that from the delta
+method.
+
+\begin{center}
+\textbf{End of lecture 19}
 \end{center}
 
 \end{document}
