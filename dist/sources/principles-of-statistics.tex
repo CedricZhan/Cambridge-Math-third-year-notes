@@ -4240,8 +4240,10 @@ _{\text{bias squared}}
 +\operatorname{Var}_\theta(\tilde T_{\mathrm{Jack}}).
 \]
 Under Prop 1 the squared bias is $O(n^{-4})$, while the variance is
-typically $O(n^{-1})$ in regular settings. The jackknife variance
-estimate is
+typically $O(n^{-1})$ in regular settings. The jackknife estimator is
+nearly unbiased, and this variance rate is consistent with the
+Cram\'er--Rao lower bound of order $1/n$ for unbiased estimators.
+The jackknife variance estimate is
 \[
 \hat V_{\mathrm{Jack}}
 =\frac{n-1}{n}\sum_{i=1}^n

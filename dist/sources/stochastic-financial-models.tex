@@ -2774,4 +2774,177 @@ EP(S_0,K,\sigma,r,T)
 \textbf{End of lecture 13}
 \end{center}
 
+\subsection*{4.3 Binomial approximation to Black--Scholes}
+
+Consider the Black--Scholes model
+\[
+S_t^0=e^{rt},
+\qquad
+S_t=S_0e^{\sigma B_t+\mu t}.
+\]
+We approximate the stock price process by binomial models and show
+that their no-arbitrage prices converge to the Black--Scholes prices.
+
+Let $(W_n)_{n\geq0}$ be a simple symmetric random walk on $\mathbb Z$
+started at zero. Extend it by linear interpolation and rescale it by
+\[
+W_{n+u}=(1-u)W_n+uW_{n+1},\qquad n\geq0,\quad u\in[0,1],
+\qquad
+W_t^{(k)}=k^{-1/2}W_{kt}.
+\]
+\begin{center}
+\includegraphics[width=.28\textwidth]{figures/financial-lecture14/random-walk-interpolation.png}\par\smallskip
+{\small Linear interpolation between successive random walk values.}
+\end{center}
+By Donsker's invariance principle, for every bounded continuous
+functional $F$ on $C([0,\infty),\mathbb R)$,
+\[
+\mathbb E[F(W^{(k)})]\longrightarrow\mathbb E[F(B)]
+\qquad\text{as }k\to\infty.
+\]
+
+Set $S_t^{(k)}=S_0e^{\sigma W_t^{(k)}+\mu t}$. The process
+$(S_{n/k}^0,S_{n/k}^{(k)})_{n\geq0}$ is a binomial model with up
+probability $p=\tfrac12$ and parameters
+\[
+1+r_k=e^{r/k},
+\qquad 1+a_k=e^{-\sigma/\sqrt{k}+\mu/k},
+\qquad 1+b_k=e^{\sigma/\sqrt{k}+\mu/k}.
+\]
+For sufficiently large $k$, we have $a_k<r_k<b_k$. The map
+$w\mapsto (S_0e^{\sigma w(t)+\mu t})_{t\geq0}$ is continuous for
+uniform convergence on compact intervals, so Donsker's theorem gives
+\[
+\mathbb E[F(S^{(k)})]\longrightarrow\mathbb E[F(S)]
+\qquad\text{for } F\in C_b\bigl(C([0,\infty),(0,\infty))\bigr).
+\]
+Here $C_b$ denotes the space of bounded continuous real-valued functions.
+
+\subsubsection*{Convergence under a change of measure}
+
+Fix a positive integer $T$ and $\lambda\in\mathbb R$. On $\mathcal F_T$,
+define $\widehat{\mathbb P}$ by
+\[
+Z_T=\frac{d\widehat{\mathbb P}}{d\mathbb P}
+=e^{\lambda B_T-\frac12\lambda^2T}.
+\]
+Choose $\lambda_k\to\lambda$ and put
+$p_k=\tfrac12(1+\lambda_k/\sqrt{k})$, taking $k$ large enough that
+$p_k\in(0,1)$. The numbers of up and down steps of $W^{(k)}$ along
+the grid $\{n/k:0\leq n\leq kT\}$ are
+\[
+U_T^{(k)}=\frac{kT+\sqrt{k}W_T^{(k)}}{2},
+\qquad
+D_T^{(k)}=\frac{kT-\sqrt{k}W_T^{(k)}}{2}.
+\]
+\begin{center}
+\includegraphics[width=.23\textwidth]{figures/financial-lecture14/time-grid.png}\par\smallskip
+{\small The scaled walk on a grid of mesh $1/k$ up to time $T$.}
+\end{center}
+Define the equivalent probability measure $\widehat{\mathbb P}^{(k)}$
+on the binomial model up to time $T$ by
+\[
+\begin{aligned}
+Z_T^{(k)}
+:=\frac{d\widehat{\mathbb P}^{(k)}}{d\mathbb P}
+&=\left(\frac{1-p_k}{1-p}\right)^{D_T^{(k)}}
+  \left(\frac{p_k}{p}\right)^{U_T^{(k)}}\\
+&=\left(1-\frac{\lambda_k}{\sqrt{k}}\right)^{D_T^{(k)}}
+  \left(1+\frac{\lambda_k}{\sqrt{k}}\right)^{U_T^{(k)}}.
+\end{aligned}
+\]
+Under $\widehat{\mathbb P}^{(k)}$, the model has the same parameters
+$a_k,r_k,b_k$ and up probability $p_k$.
+
+Substituting the step counts gives
+\[
+Z_T^{(k)}
+=\left(1-\frac{\lambda_k^2}{k}\right)^{kT/2}
+\left[
+\left(1-\frac{\lambda_k}{\sqrt{k}}\right)^{-\sqrt{k}/2}
+\left(1+\frac{\lambda_k}{\sqrt{k}}\right)^{\sqrt{k}/2}
+\right]^{W_T^{(k)}}.
+\]
+By the exponential limit, the first factor tends to
+$e^{-\lambda^2T/2}$ and each factor inside the brackets tends to
+$e^{\lambda/2}$. Donsker's theorem therefore gives the joint
+convergence in distribution of $(S^{(k)},Z_T^{(k)})$ to $(S,Z_T)$
+on the path space up to time $T$ times $\mathbb R$.
+
+The densities are uniformly integrable. Indeed, independence of the
+steps under $\mathbb P$ gives
+\[
+\mathbb E[(Z_T^{(k)})^2]
+=\left(1+\frac{\lambda_k^2}{k}\right)^{kT}
+\leq e^{T\lambda_k^2},
+\]
+which is bounded in $k$. By truncating the densities and then using
+uniform integrability, for every bounded continuous functional $F$
+on $C([0,T],(0,\infty))$ we obtain
+\[
+\widehat{\mathbb E}^{(k)}[F(S^{(k)})]
+=\mathbb E[Z_T^{(k)}F(S^{(k)})]
+\longrightarrow
+\mathbb E[Z_TF(S)]
+=\widehat{\mathbb E}[F(S)].
+\]
+
+\subsubsection*{Convergence of no-arbitrage prices}
+
+The equivalent martingale measures are obtained with
+$\lambda=\lambda^*$ in the Black--Scholes model and
+$\lambda_k=\lambda_k^*$ in the binomial model, where
+\[
+\sigma\lambda^*=\mu^*-\mu=r-\tfrac12\sigma^2-\mu,
+\qquad
+p_k^*=\tfrac12\left(1+\frac{\lambda_k^*}{\sqrt{k}}\right)
+=\frac{r_k-a_k}{b_k-a_k}.
+\]
+
+\noindent\textbf{Exercise.}
+Show that $\lambda_k^*\to\lambda^*$ for the parameters $a_k,b_k,r_k$
+above.
+
+Taking $\lambda_k=\lambda_k^*$ in the preceding convergence result
+and discounting at time $T$ gives
+\[
+\mathbb E^{*(k)}\!\left[(1+r_k)^{-kT}F(S^{(k)})\right]
+\longrightarrow
+\mathbb E^*\!\left[e^{-rT}F(S)\right],
+\]
+since $(1+r_k)^{-kT}=e^{-rT}$. These are the time-$0$ no-arbitrage
+prices of the time-$T$ claims $F(S^{(k)})$ and $F(S)$, respectively,
+for nonnegative bounded continuous $F$.
+
+\subsection*{4.5 Sensitivities}
+
+The Black--Scholes price of a time-$T$ contingent claim $C$ is
+\[
+v(S_0)=v(S_0,C,\sigma,r,T)=\mathbb E^*[e^{-rT}C].
+\]
+The derivatives of $v$ with respect to model parameters are called
+\emph{sensitivities}.
+
+For a European call, $C=(S_T-K)^+$, the price is
+\[
+v=EC(S_0,K,\sigma,r,T)=S_0\Phi(d_+)-Ke^{-rT}\Phi(d_-),
+\qquad
+d_\pm=\frac{\log(S_0/K)+rT}{\sigma\sqrt{T}}
+       \pm\frac{\sigma\sqrt{T}}{2}.
+\]
+Differentiating with respect to $S_0$ and $\sigma$ gives the
+\emph{delta} and \emph{vega} of the call,
+\[
+\Delta=\frac{\partial v}{\partial S_0}=\Phi(d_+),
+\qquad
+\mathcal V=\frac{\partial v}{\partial\sigma}
+=S_0\varphi(d_+)\sqrt{T},
+\qquad
+\varphi(d)=\frac{e^{-d^2/2}}{\sqrt{2\pi}}.
+\]
+
+\begin{center}
+\textbf{End of lecture 14}
+\end{center}
+
 \end{document}

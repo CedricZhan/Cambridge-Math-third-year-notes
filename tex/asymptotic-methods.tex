@@ -3061,5 +3061,163 @@ $|x-a|=O((\epsilon^2/\mu)^{1/3})$.
     \textbf{End of lecture 13}
 \end{center}
 
+\clearpage
+\subsubsection*{(b) WKBJ solution with one turning point (continued)}
+
+\noindent\textbf{(iii) Matching through the turning point.}
+For the simple turning point $x=a$ with $\mu=q'(a)>0$, the inner
+variable is $z=(\mu/\epsilon^2)^{1/3}(x-a)$. The leading inner
+equation $Y''=zY$ has solutions $\operatorname{Ai}(z)$ and
+$\operatorname{Bi}(z)$. The decaying WKBJ branch in zone 2 matches
+the Airy solution that decays as $z\to+\infty$, so take
+$y_3(x)=E\operatorname{Ai}(z)$.
+\begin{center}
+    \pdfximage width 0.66\linewidth {figures/asymptotic-lecture14/one-turning-point.png}
+    \leavevmode\pdfrefximage\pdflastximage
+\end{center}
+
+\noindent In the overlaps, the Airy argument must satisfy $|z|\gg1$,
+so $|x-a|\gg\epsilon^{2/3}$ for fixed $\mu$. Linearising $q$
+also requires $|x-a|\ll1$. If $q$ is twice continuously
+differentiable near $a$, the error from replacing $q$ by
+$\mu(x-a)$ in the WKBJ phase or exponent is
+$O(|x-a|^{5/2}/\epsilon)$. Thus one may match in
+$\epsilon^{2/3}\ll |x-a|\ll\epsilon^{2/5}$, where this error
+is small.
+
+\medskip
+\noindent\textbf{Matching zones 1 and 3.}
+For $x<a$, set $d=a-x$. The linearised WKBJ phase is
+$\Phi(d)=2\sqrt{\mu}\,d^{3/2}/(3\epsilon)$. In the overlap,
+the outer solution and the large negative $z$ expansion of
+$\operatorname{Ai}(z)$ give
+\begin{align*}
+    y_1 &\sim C(\mu d)^{-1/4}\cos\bigl(\Phi(d)-\gamma\bigr),\\
+    y_3 &\sim \frac{E}{\sqrt{\pi}}(-z)^{-1/4}
+                 \cos\!\left(\tfrac23(-z)^{3/2}-\tfrac{\pi}{4}\right)\\
+        &= \frac{E(\mu\epsilon)^{1/6}}{\sqrt{\pi}}\,
+                 (\mu d)^{-1/4}\cos\!\left(\Phi(d)-\tfrac{\pi}{4}\right).
+\end{align*}
+Matching the phase and amplitude gives
+\[
+    \gamma=\frac{\pi}{4},\qquad
+    E=\sqrt{\pi}(\mu\epsilon)^{-1/6}C.
+\]
+
+\medskip
+\noindent\textbf{Matching zones 3 and 2.}
+For $x>a$, set $d=x-a$ and use the same $\Phi(d)$. In this overlap,
+\begin{align*}
+    y_2 &\sim D(\mu d)^{-1/4}e^{-\Phi(d)},\\
+    y_3 &\sim \frac{E}{2\sqrt{\pi}}z^{-1/4}e^{-\frac23z^{3/2}}
+         = \frac{E(\mu\epsilon)^{1/6}}{2\sqrt{\pi}}\,
+                (\mu d)^{-1/4}e^{-\Phi(d)}.
+\end{align*}
+Hence $E=2\sqrt{\pi}(\mu\epsilon)^{-1/6}D$ and $C=2D$.
+
+\newpage
+\noindent\textbf{Connection formula.}
+For a solution decaying on the right, the three leading approximations
+are
+\[
+\begin{cases}
+    Dq(x)^{-1/4}\exp\!\left(-\dfrac1\epsilon\displaystyle\int_a^x
+                    \sqrt{q(t)}\,dt\right),
+        & x-a\gg\epsilon^{2/3},\\[6pt]
+    2\sqrt{\pi}(\mu\epsilon)^{-1/6}D\operatorname{Ai}
+         \!\left((\mu/\epsilon^2)^{1/3}(x-a)\right),
+        & |x-a|\ll\epsilon^{2/5},\\[6pt]
+    2D|q(x)|^{-1/4}\cos\!\left(\dfrac1\epsilon\displaystyle\int_x^a
+                    \sqrt{|q(t)|}\,dt-\dfrac{\pi}{4}\right),
+        & a-x\gg\epsilon^{2/3}.
+\end{cases}
+\]
+If $q'(a)<0$, apply the same construction in the reflected coordinate
+$-x$ and then transform back. The decaying side is now $x<a$ and the
+oscillatory phase uses the integral from $a$ to $x$ for $x>a$.
+\begin{center}
+    \pdfximage width 0.42\linewidth {figures/asymptotic-lecture14/reflected-turning-point.png}
+    \leavevmode\pdfrefximage\pdflastximage
+\end{center}
+
+\subsubsection*{(c) WKBJ solution with two turning points}
+
+Suppose $(+)$ has two simple turning points $a<b$ with
+$q(a)=q(b)=0$, $q'(a)<0$ and $q'(b)>0$. Assume $q$ is regular
+on $[a,b]$ and impose $y\to0$ as $|x|\to\infty$. The potential
+is positive in regions A ($x<a$) and C ($x>b$), and negative in
+region B ($a<x<b$).
+\begin{center}
+    \pdfximage width 0.80\linewidth {figures/asymptotic-lecture14/two-turning-point-regions.png}
+    \leavevmode\pdfrefximage\pdflastximage
+\end{center}
+
+\noindent Away from the turning points, the exterior solutions that
+decay at infinity and the oscillatory interior solution have the forms
+\begin{align*}
+    y_A &\sim A q(x)^{-1/4}
+             \exp\!\left(-\frac1\epsilon\int_x^a\sqrt{q(t)}\,dt\right),
+          & a-x&\gg\epsilon^{2/3},\\
+    y_C &\sim C q(x)^{-1/4}
+             \exp\!\left(-\frac1\epsilon\int_b^x\sqrt{q(t)}\,dt\right),
+          & x-b&\gg\epsilon^{2/3},\\
+    y_B &\sim B |q(x)|^{-1/4}
+             \cos\!\left(\frac1\epsilon\int_a^x\sqrt{|q(t)|}\,dt-\gamma\right),
+          & \min(x-a,b-x)&\gg\epsilon^{2/3}.
+\end{align*}
+Here $A,B,C,\gamma$ are constants with respect to $x$.
+
+\newpage
+\noindent\textbf{Matching across both turning points.}
+Define
+\begin{align*}
+    \theta(x)&=\frac1\epsilon\int_a^x\sqrt{|q(t)|}\,dt-\frac{\pi}{4},\\
+    \phi&=\frac1\epsilon\int_a^b\sqrt{|q(t)|}\,dt-\frac{\pi}{2}.
+\end{align*}
+The connection formula applied at $a$ and at $b$ gives two
+representations of the same solution in region B,
+\begin{align*}
+    y_{AB} &\sim 2A|q(x)|^{-1/4}\cos\theta(x),\\
+    y_{BC} &\sim 2C|q(x)|^{-1/4}
+           \cos\!\left(\frac1\epsilon\int_x^b\sqrt{|q(t)|}\,dt
+                     -\frac{\pi}{4}\right)
+            = 2C|q(x)|^{-1/4}\cos\bigl(\phi-\theta(x)\bigr).
+\end{align*}
+Equating the leading forms and expanding
+$\cos(\phi-\theta)=\cos\phi\cos\theta+\sin\phi\sin\theta$ gives
+\[
+    A=C\cos\phi,\qquad C\sin\phi=0,
+\]
+since $\theta$ varies throughout region B. For a non-trivial
+solution $C\ne0$, so $\phi=n\pi$ and $A=(-1)^nC$.
+
+\medskip
+\noindent\textbf{Quantisation condition.}
+Substitution for $\phi$ gives the leading WKBJ condition for a
+non-trivial solution decaying at both ends,
+\[
+    \boxed{\frac1\epsilon\int_a^b\sqrt{|q(x)|}\,dx
+           =\left(n+\frac12\right)\pi,\qquad n=0,1,2,\ldots.}
+\]
+If $q=q(x,\lambda)$, this determines the allowed values of the
+eigenvalue or parameter $\lambda$ to leading order. With $q$ fixed,
+it can instead give the allowed values of $\epsilon$. The equation
+and boundary conditions are homogeneous, so one overall
+multiplicative constant remains free.
+
+For a potential symmetric about $(a+b)/2$, reflection interchanges
+the two exterior branches. The solutions with $A=C$ (even $n$)
+are even about the midpoint, and those with $A=-C$ (odd $n$)
+are odd. For a general potential, $A=(-1)^nC$ specifies the relative
+signs of the two WKBJ tails.
+\begin{center}
+    \pdfximage width 0.46\linewidth {figures/asymptotic-lecture14/even-and-odd-solutions.png}
+    \leavevmode\pdfrefximage\pdflastximage
+\end{center}
+
+\begin{center}
+    \textbf{End of lecture 14}
+\end{center}
+
 \end{document}
 
