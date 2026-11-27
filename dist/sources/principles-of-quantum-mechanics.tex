@@ -4342,4 +4342,236 @@ probability is largest near $E_b=E_a$ for a given matrix element.
     \textbf{End of lecture 20}
 \end{center}
 
+\subsection*{7.3 Fermi's Golden Rule}
+
+Recall that, for distinct eigenstates of $H_0$ with $\hbar\omega=E_b-E_a$,
+the leading transition probability is
+\[
+    P_{a\to b}(t)\simeq\frac{1}{\hbar^2}
+    \left|\int_0^t e^{i\omega t'}\langle b|V(t')|a\rangle\,\mathrm dt'\right|^2.
+\]
+For a constant perturbation, the probability of reaching any state in a
+band $B$ of final energies is the sum
+\[
+    P_B(t)\simeq\frac{t}{\hbar^2}\sum_{b:\,E_b\in B}
+    f_t\!\left(\frac{E_b-E_a}{\hbar}\right)|\langle b|V|a\rangle|^2.
+\]
+The final states may be very closely spaced or form a continuum, as in
+an atom making a transition and emitting a photon. With the other specified
+parameters held fixed, $\rho(E_b)\,\mathrm dE_b$ counts the final states
+with energies between $E_b$ and $E_b+\mathrm dE_b$. Thus
+\[
+    \sum_{b:\,E_b\in B}\ \longrightarrow\ \int_B \rho(E_b)\,\mathrm dE_b.
+\]
+To use a single matrix element in this integral, its squared magnitude
+must depend on any remaining unspecified labels only through $E_b$.
+
+For sufficiently large $t$, the peak of $f_t$ can be replaced inside the
+integral by $2\pi\delta(\omega)=2\pi\hbar\,\delta(E_b-E_a)$. Hence
+\begin{align*}
+    P_B(t)&\simeq\frac{2\pi t}{\hbar}\int_B
+    \rho(E_b)|\langle b|V|a\rangle|^2\delta(E_b-E_a)\,\mathrm dE_b\\
+    &=\begin{cases}
+        0, & E_a\text{ outside the band},\\
+        \dfrac{2\pi t}{\hbar}\rho(E_a)
+        \left.|\langle b|V|a\rangle|^2\right|_{E_b=E_a},
+        & E_a\text{ inside the band}.
+    \end{cases}
+\end{align*}
+Two conditions constrain $t$. It must be long enough that
+$\rho(E_b)|\langle b|V|a\rangle|^2$ changes little across the peak,
+whose energy width is of order $\hbar/t$. It must also be short enough
+that the total transition probability is still small compared with one,
+so first-order perturbation theory remains reliable. Within this interval
+the probability grows linearly in time. For a band containing $E_a$,
+\textbf{Fermi's Golden Rule} gives the constant transition rate
+\[
+    \frac{P_B(t)}{t}\simeq\frac{2\pi}{\hbar}\rho(E_a)
+        \left.|\langle b|V|a\rangle|^2\right|_{E_b=E_a}.
+\]
+
+\subsection*{7.4 Interaction of the Electromagnetic Field with Atoms}
+
+\paragraph{(a) Classical electromagnetic field as a perturbation.}
+Consider a hydrogen atom with Hamiltonian $H_0$ in a classical wave of
+angular frequency $\omega_0$. In the electric dipole approximation the
+field is spatially uniform across the atom and gives the perturbation
+\[
+    V(t)=e\,\hat{\mathbf{x}}\cdot\boldsymbol{\mathcal E}\cos(\omega_0t),
+\]
+where $-e$ is the electron charge and the constant vector
+$\boldsymbol{\mathcal E}$ specifies the amplitude and direction of the
+electric field. The first-order transition amplitude separates into an
+atomic matrix element and a time integral:
+\begin{align*}
+    c_b^{(1)}(t)
+    &=-\frac{ie}{\hbar}
+      \langle b|\boldsymbol{\mathcal E}\cdot\hat{\mathbf{x}}|a\rangle
+      \int_0^t e^{i\omega t'}\cos(\omega_0t')\,\mathrm dt'\\
+    &=-\frac{ie}{2\hbar}
+      \langle b|\boldsymbol{\mathcal E}\cdot\hat{\mathbf{x}}|a\rangle
+      \bigl[I_t(\omega-\omega_0)+I_t(\omega+\omega_0)\bigr],
+    \qquad I_t(\nu)=\int_0^t e^{i\nu t'}\,\mathrm dt'.
+\end{align*}
+Squaring the amplitude gives two terms with profiles
+\[
+    |I_t(\omega\mp\omega_0)|^2
+    =\frac{\sin^2\!\bigl((\omega\mp\omega_0)t/2\bigr)}
+           {(\omega\mp\omega_0)^2/4},
+\]
+and the cross term $2\operatorname{Re}
+[I_t(\omega-\omega_0)I_t(\omega+\omega_0)^*]$ with the same prefactor.
+For $\omega_0t\gg1$ the two peaks are well separated and the cross term
+is small near either resonance. The peak at $E_b=E_a+\hbar\omega_0$
+describes absorption and the peak at $E_b=E_a-\hbar\omega_0$ describes
+stimulated emission. For the same pair of atomic states, the forward and
+reverse transitions have equal probabilities because the dipole matrix
+elements are complex conjugates. Rates into a band follow by the same
+integration over final states as in the Golden Rule.
+
+\paragraph{(b) Quantum electromagnetic field in outline (non-examinable).}
+Treat one field mode of frequency $\omega_0$ as a harmonic oscillator.
+Its Heisenberg-picture electric field operator is proportional to
+\[
+    a e^{-i\omega_0t}+a^\dagger e^{i\omega_0t},
+\]
+where $a$ annihilates a photon in the mode and $a^\dagger$ creates one.
+The initial and final states are now products of atomic and photon states,
+\[
+    |a\rangle=|n\ell m\rangle|N\rangle,\qquad
+    |b\rangle=|n'\ell' m'\rangle|N'\rangle.
+\]
+The two time-dependent terms carry different photon matrix elements:
+\[
+    \langle N'|a|N\rangle=
+       \begin{cases}\sqrt{N},&N'=N-1,\\0,&\text{otherwise},\end{cases}
+    \qquad
+    \langle N'|a^\dagger|N\rangle=
+       \begin{cases}\sqrt{N+1},&N'=N+1,\\0,&\text{otherwise}.\end{cases}
+\]
+Squaring these factors gives $N$ for absorption and $N+1$ for emission.
+Here $N$ measures the intensity in photon units, corresponding to
+$|\boldsymbol{\mathcal E}|^2$ classically. The term proportional to $N$
+in the emission rate is stimulated emission. The extra unit gives
+\emph{spontaneous emission}, which persists even when $N=0$.
+
+\begin{center}
+    \begin{minipage}{0.32\linewidth}
+        \includegraphics[width=\linewidth]{figures/quantum-lecture21/absorption-emission.png}
+    \end{minipage}\hfill
+    \begin{minipage}{0.63\linewidth}
+        For two atomic levels with $E_i-E_j=\hbar\omega_0$, let $I$
+        denote the radiation intensity at resonance. The emission and
+        absorption rates have the forms
+        \begin{align*}
+            \Gamma_{i\to j}&=A_{i\to j}+B_{i\to j}I,\\
+            \Gamma_{j\to i}&=B_{j\to i}I.
+        \end{align*}
+    \end{minipage}
+\end{center}
+
+\begin{center}
+    \textbf{End of lecture 21}
+\end{center}
+
+\paragraph{(c) Selection rules.}
+For a classical field the time-independent factor in the transition
+amplitude is
+\[
+    \boldsymbol{\mathcal E}\cdot
+    \langle n'\ell'm'|\hat{\mathbf{x}}|n\ell m\rangle.
+\]
+Here $n$ is the principal quantum number and $\ell,m$ are the orbital
+angular momentum quantum numbers. An electric dipole transition requires
+this factor to be non-zero. For fixed polarisation, the probability and
+the transition rate are proportional to $|\boldsymbol{\mathcal E}|^2$,
+and hence to the intensity or energy density of the radiation.
+
+First consider parity. The parity operator $U$ satisfies $U^2=1$,
+$U|n\ell m\rangle=(-1)^\ell|n\ell m\rangle$ and
+$U\hat{x}_i U=-\hat{x}_i$. Inserting $U^2$ on both sides of $\hat{x}_i$ gives
+\begin{align*}
+    \langle n'\ell'm'|\hat{x}_i|n\ell m\rangle
+    &=\langle n'\ell'm'|U(U\hat{x}_i U)U|n\ell m\rangle\\
+    &=(-1)^{\ell+\ell'+1}\langle n'\ell'm'|\hat{x}_i|n\ell m\rangle.
+\end{align*}
+Thus $\ell+\ell'$ must be odd. The initial and final states have opposite parity.
+
+Rotations give a second restriction. Since position is a vector operator,
+$[L_i,\hat{x}_j]=i\hbar\sum_k\epsilon_{ijk}\hat{x}_k$. Introduce its
+spherical components
+\[
+    X_{+1}=-\frac{\hat{x}_1+i\hat{x}_2}{\sqrt{2}},\qquad
+    X_0=\hat{x}_3,\qquad
+    X_{-1}=\frac{\hat{x}_1-i\hat{x}_2}{\sqrt{2}}.
+\]
+For $q=-1,0,1$ the commutators are
+\begin{align*}
+    [L_3,X_q]&=\hbar q X_q,\\
+    [L_\pm,X_q]&=\hbar\sqrt{(1\mp q)(2\pm q)}\,X_{q\pm1},
+\end{align*}
+where the raising or lowering action vanishes at the corresponding endpoint.
+These are precisely the coefficients for $L_3$ and $L_\pm$ acting on
+$|1q\rangle$ in Chapter~5. To see how the two angular momenta combine,
+compare the action of a component $L_i$ on the following states:
+\begin{align*}
+    L_i(X_q|n\ell m\rangle)
+    &=[L_i,X_q]|n\ell m\rangle+X_q(L_i|n\ell m\rangle),\\
+    L_i^{\mathrm{tot}}(|1q\rangle\otimes|\ell m\rangle)
+    &=(L_i|1q\rangle)\otimes|\ell m\rangle
+      +|1q\rangle\otimes(L_i|\ell m\rangle).
+\end{align*}
+Thus $X_q|n\ell m\rangle$ transforms under rotations like the product
+state $|1q\rangle\otimes|\ell m\rangle$. Angular momentum addition
+requires $|\ell-1|\leq\ell'\leq\ell+1$ and $m'=m+q$ for the matrix
+element of $X_q$ to be non-zero. Parity excludes $\ell'=\ell$.
+
+Combining the two restrictions gives the electric dipole selection rules
+\[
+    \boxed{\Delta\ell=\pm1,\qquad \Delta m=0,\ \pm1.}
+\]
+The polarisation determines which changes in $m$ are possible.
+The component $\mathcal E_3$ along the quantisation axis couples through $X_0$ and
+allows $m'=m$. A field component along axis 1 or 2 couples through
+$X_{+1}$ and $X_{-1}$ and allows $m'=m\pm1$. In addition, resonance
+requires $E_{n'}=E_n+\hbar\omega_0$ for absorption or
+$E_{n'}=E_n-\hbar\omega_0$ for stimulated emission.
+
+\section*{8. Quantum Basics}
+
+Classical mechanics determines the evolution from given initial data.
+Quantum mechanics assigns probabilities to measurement outcomes even
+when the state is fully specified. Its measurement postulate distinguishes
+the macroscopic observer from the microscopic system, and a measurement
+can change the state of that system. Could the probabilities arise from
+ignorance of hidden degrees of freedom with deterministic dynamics?
+This question leads us to consider what information a quantum state
+contains and what a measurement can reveal.
+
+\subsection*{8.1 Classical \& Quantum Data}
+
+Consider a single measurable quantity $s$ with possible values $0$ and $1$.
+Classically, specifying $s$ gives one \emph{bit} of information, and its
+value can in principle be read without disturbing the system. In quantum
+mechanics the observable has eigenstates $|0\rangle$ and $|1\rangle$
+with eigenvalues $0$ and $1$. The general normalised pure state is
+\[
+    |\psi\rangle=\alpha|0\rangle+\beta|1\rangle,\qquad
+    \langle\psi|\psi\rangle=|\alpha|^2+|\beta|^2=1.
+\]
+This is a \emph{quantum bit}, or \emph{qubit}. The normalised coefficient
+pairs $(\alpha,\beta)\in\mathbb C^2$ form a three-sphere $S^3$. Pairs
+differing only by an overall phase describe the same physical state.
+
+The continuous range of coefficients suggests that a qubit could carry
+far more information than a classical bit. What can we read from one
+qubit? A projective measurement of $s$ gives $0$ with probability
+$|\alpha|^2$ and leaves the system in $|0\rangle$, or gives $1$ with
+probability $|\beta|^2$ and leaves it in $|1\rangle$. A single outcome
+therefore does not determine the original amplitudes.
+
+\begin{center}
+    \textbf{End of lecture 22}
+\end{center}
+
 \end{document}

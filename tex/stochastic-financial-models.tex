@@ -2947,4 +2947,151 @@ Differentiating with respect to $S_0$ and $\sigma$ gives the
 \textbf{End of lecture 14}
 \end{center}
 
+\subsection*{4.6 Implied volatility}
+
+Fix $S_0,K,T>0$ and $r\in\mathbb R$. Recall the Black--Scholes price
+of a European call,
+\[
+\begin{gathered}
+EC(S_0,K,\sigma,r,T)=\mathbb E^*[e^{-rT}(S_T-K)^+]
+=S_0\Phi(d_+)-Ke^{-rT}\Phi(d_-),\\
+d_\pm=\frac{\log(S_0/K)+rT}{\sigma\sqrt T}\pm\frac{\sigma\sqrt T}{2}.
+\end{gathered}
+\]
+
+\noindent\textbf{Proposition 4.4.}
+The map $\sigma\mapsto EC(S_0,K,\sigma,r,T)$ is a strictly increasing
+bijection from $(0,\infty)$ onto $\bigl((S_0-Ke^{-rT})^+,S_0\bigr)$.
+
+\begin{proof}
+Put $m=\log(S_0/K)+rT=\log(S_0/(Ke^{-rT}))$. As $\sigma\downarrow0$,
+both $d_+$ and $d_-$ tend to $+\infty$ if $m>0$, and to $-\infty$
+if $m<0$. Thus the call price tends to $S_0-Ke^{-rT}$ in the first
+case and to zero in the second. If $m=0$, then $d_\pm\to0$ and the
+two terms in the price have the same limit. Hence
+\[
+\lim_{\sigma\downarrow0}EC=(S_0-Ke^{-rT})^+.
+\]
+As $\sigma\to\infty$, $d_+\to+\infty$ and $d_-\to-\infty$, so
+$EC\to S_0$. Between these limits the price is continuous and its
+vega is strictly positive,
+\[
+\frac{\partial EC}{\partial\sigma}=S_0\varphi(d_+)\sqrt T>0.
+\]
+The result follows by strict monotonicity and the intermediate value theorem.
+\end{proof}
+
+For a market quote $EC_{\mathrm{market}}(K,T)$ strictly between these
+bounds, the \emph{implied volatility} is the unique
+$\sigma_{\mathrm{implied}}(K,T)>0$ satisfying
+\[
+EC(S_0,K,\sigma_{\mathrm{implied}}(K,T),r,T)=EC_{\mathrm{market}}(K,T).
+\]
+In the constant-volatility Black--Scholes model, every strike and
+maturity gives the same implied volatility. Empirically, at a fixed
+maturity, implied volatility can be higher for low and high strikes
+than for intermediate strikes. This shape is called a \emph{volatility smile}.
+\begin{center}
+\begin{minipage}[c]{.43\textwidth}\centering
+\includegraphics[width=.88\linewidth]{figures/financial-lecture15/call-price.png}\par\smallskip
+{\small Call price as a function of $\sigma$.}
+\end{minipage}\hfill
+\begin{minipage}[c]{.53\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/financial-lecture15/volatility-smile.png}\par\smallskip
+{\small Implied volatility against strike $K$ at fixed $T$.}
+\end{minipage}
+\end{center}
+
+\subsection*{4.7 Pricing of barrier options in the Black--Scholes model}
+
+An \emph{up-and-out call} with barrier $B\geq\max\{S_0,K\}$ has payoff
+\[
+C=(S_T-K)^+\mathbf 1_{\{\sup_{0\leq t\leq T}S_t<B\}},
+\qquad V_0=\mathbb E^*[e^{-rT}C].
+\]
+Touching the barrier at any time up to and including $T$ knocks out
+the call. Work under $\mathbb P^*$ and write $B_t$ for its standard
+Brownian motion. With $\mu^*=r-\sigma^2/2$, put
+\[
+S_t=S_0e^{\sigma B_t+\mu^*t}=S_0e^{\sigma\widehat B_t},\qquad
+\widehat B_t=B_t+ct,\qquad c=\frac{r-\sigma^2/2}{\sigma}.
+\]
+The barrier and strike correspond to log-price levels $b$ and $a$,
+\[
+b=\frac{\log(B/S_0)}{\sigma},\qquad
+a=\frac{\log(K/S_0)}{\sigma}.
+\]
+By continuity, for $\widehat T_b=\inf\{t\geq0:\widehat B_t=b\}$,
+\[
+\left\{\sup_{0\leq t\leq T}S_t<B\right\}
+=\left\{\sup_{0\leq t\leq T}\widehat B_t<b\right\}
+=\{\widehat T_b>T\}.
+\]
+If $b=0$ the option is knocked out at time zero. For $b>0$, recall
+the reflection principle and change-of-measure formula. With
+$p(t,0,y)=(2\pi t)^{-1/2}e^{-y^2/(2t)}$, the density of Brownian
+motion started at zero and killed at $b$ is
+\[
+p^b(t,0,y)=p(t,0,y)-p(t,0,2b-y),\qquad y<b.
+\]
+Adding drift $c$ gives, for nonnegative measurable $f$,
+\[
+\mathbb E^*\!\left[f(\widehat B_t)\mathbf 1_{\{\widehat T_b>t\}}\right]
+=\int_{-\infty}^b f(y)e^{cy-c^2t/2}p^b(t,0,y)\,dy.
+\]
+Since $S_0e^{\sigma y}>K$ exactly when $y>a$, the price becomes
+\[
+\begin{aligned}
+V_0
+&=e^{-rT}\int_{-\infty}^b(S_0e^{\sigma y}-K)^+
+                  e^{cy-c^2T/2}p^b(T,0,y)\,dy\\
+&=e^{-rT-c^2T/2}\int_a^b(S_0e^{\sigma y}-K)e^{cy}
+                  [p(T,0,y)-p(T,0,2b-y)]\,dy.
+\end{aligned}
+\]
+To evaluate the integral, complete the square. For $\theta\in\mathbb R$,
+\[
+\begin{aligned}
+\int_a^b e^{\theta y}p(t,0,y)\,dy
+&=e^{\theta^2t/2}\int_a^b\frac{1}{\sqrt{2\pi t}}
+                 \exp\!\left(-\frac{(y-\theta t)^2}{2t}\right)dy\\
+&=e^{\theta^2t/2}\left[
+ \Phi\!\left(\frac{b-\theta t}{\sqrt t}\right)
+-\Phi\!\left(\frac{a-\theta t}{\sqrt t}\right)\right].
+\end{aligned}
+\]
+Use $\theta=c+\sigma$ for the stock term and $\theta=c$ for the strike
+term. In each reflected term, the substitution $z=2b-y$ gives
+$e^{2b\theta}\int_b^{2b-a}e^{-\theta z}p(T,0,z)\,dz$, to which the
+same Gaussian integral applies.
+
+\subsubsection*{Computation of the European call delta}
+
+Returning to the vanilla call in Section~4.5, differentiate its
+price with respect to $S_0$:
+\[
+\Delta=\Phi(d_+)+S_0\varphi(d_+)\frac{\partial d_+}{\partial S_0}
+        -Ke^{-rT}\varphi(d_-)\frac{\partial d_-}{\partial S_0},
+\qquad
+\frac{\partial d_\pm}{\partial S_0}=\frac{1}{S_0\sigma\sqrt T}.
+\]
+To see why the last two terms cancel, use the sum and difference of
+$d_+$ and $d_-$:
+\[
+\tfrac12(d_+^2-d_-^2)
+=\tfrac12(d_++d_-)(d_+-d_-)
+=\frac{\log(S_0/K)+rT}{\sigma\sqrt T}\,\sigma\sqrt T
+=\log(S_0/K)+rT.
+\]
+Thus
+\[
+\frac{S_0\varphi(d_+)}{Ke^{-rT}\varphi(d_-)}
+=\frac{S_0}{Ke^{-rT}}\exp\!\left(-\tfrac12(d_+^2-d_-^2)\right)=1,
+\qquad \Delta=\Phi(d_+).
+\]
+
+\begin{center}
+\textbf{End of lecture 15}
+\end{center}
+
 \end{document}

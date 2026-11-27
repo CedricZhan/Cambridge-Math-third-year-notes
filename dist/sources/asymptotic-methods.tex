@@ -3219,5 +3219,130 @@ signs of the two WKBJ tails.
     \textbf{End of lecture 14}
 \end{center}
 
+\newpage
+\subsubsection*{(d) One-dimensional bound states in quantum mechanics}
+
+A particle of mass $m$ in a potential $V(x)$ has a bound-state wave
+function $\psi$ satisfying the time-independent Schr\"odinger equation
+\[
+    -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}+V(x)\psi=E\psi,
+    \qquad \psi(x)\to0 \quad (|x|\to\infty).
+\]
+Here $\hbar$ is the reduced Planck constant and the energy $E$ is the
+unknown eigenvalue. In the WKBJ equation $\epsilon^2\psi''=q(x)\psi$,
+we identify $\epsilon=\hbar$ and $q(x)=2m[V(x)-E]$.
+
+Suppose that $V(x)=E$ has two simple roots $a(E)<b(E)$, with $V<E$
+between them and $V>E$ outside. The wave function oscillates inside
+the well and decays on both sides.
+\begin{center}
+    \pdfximage width 0.43\linewidth {figures/asymptotic-lecture15/well.png}
+    \leavevmode\pdfrefximage\pdflastximage\hfill
+    \pdfximage width 0.46\linewidth {figures/asymptotic-lecture15/wavefunction.png}
+    \pdfrefximage\pdflastximage
+\end{center}
+
+\noindent\textbf{Bohr--Sommerfeld quantisation.}
+Substituting $q$ into the two-turning-point condition gives
+\[
+    \boxed{\int_{a(E)}^{b(E)}\sqrt{2m[E-V(x)]}\,dx
+    =\left(n+\tfrac12\right)\pi\hbar,\qquad n=0,1,2,\ldots.}
+\]
+This is an equation for $E$, since the turning points also depend on
+$E$. It gives the discrete bound-state energies $E_0<E_1<\cdots$ to
+leading WKBJ order. The integer $n$ is the quantum number.
+
+Classically the particle oscillates between $a$ and $b$. Its momentum
+satisfies $E=p^2/(2m)+V(x)$, so the outward and return paths have
+opposite momenta. Both contribute equally to the action over one orbit,
+\[
+    \oint p\,dx=2\int_a^b\sqrt{2m[E-V(x)]}\,dx=(2n+1)\pi\hbar.
+\]
+For the positive-momentum WKBJ wave with phase factor $e^{i\phi(x)}$,
+the local wavenumber and the de Broglie wavelength are
+\[
+    k(x)=\frac{d\phi}{dx}=\frac{\sqrt{|q(x)|}}{\epsilon}
+        =\frac{\sqrt{2m[E-V(x)]}}{\hbar}=\frac{p(x)}{\hbar},
+    \qquad \lambda(x)=\frac{2\pi}{k(x)}=\frac{2\pi\hbar}{p(x)}.
+\]
+
+\newpage
+\subsubsection*{(e) The quantum harmonic oscillator}
+
+Take $V(x)=\tfrac12m\omega^2x^2$ with constant $\omega>0$. Newton's
+equation gives $\ddot{x}+\omega^2x=0$. At fixed energy the classical
+orbit in the $(x,p)$ plane is the ellipse
+\[
+    E=\frac{p^2}{2m}+\frac12m\omega^2x^2,
+    \qquad
+    \frac{x^2}{2E/(m\omega^2)}+\frac{p^2}{2mE}=1.
+\]
+\begin{center}
+    \pdfximage width 0.46\linewidth {figures/asymptotic-lecture15/phase-orbits.png}
+    \leavevmode\pdfrefximage\pdflastximage
+\end{center}
+The semiaxes are $\sqrt{2E/(m\omega^2)}$ in position and
+$\sqrt{2mE}$ in momentum. The action equals the area enclosed by the
+orbit, so the quantisation condition becomes
+\[
+    (2n+1)\pi\hbar=\oint p\,dx
+    =\iint_{\text{inside ellipse}} dx\,dp
+    =\pi\sqrt{\frac{2E}{m\omega^2}}\sqrt{2mE}
+    =\frac{2\pi E}{\omega}.
+\]
+Hence the oscillator energy levels are
+\[
+    \boxed{E_n=\left(n+\tfrac12\right)\hbar\omega,\qquad n=0,1,2,\ldots.}
+\]
+
+\newpage
+\section*{5. Additional topics}
+\subsection*{(a) Stokes and anti-Stokes lines}
+
+An asymptotic relation $f(z)\sim g(z)$ as $z\to z_0$ in
+$\mathbb C$ generally holds within a sector about $z_0$. At infinity
+the sector restricts the direction in which $|z|\to\infty$.
+For example, the Liouville--Green approximation to Airy's equation
+$y''=zy$ has two contributions,
+\[
+    y(z)\sim A z^{-1/4}e^{-\frac23 z^{3/2}}
+           + B z^{-1/4}e^{\frac23 z^{3/2}}.
+\]
+On the positive real axis the first exponential is recessive and the
+second is dominant. Along a ray $z=re^{i\theta}$ on a fixed branch,
+the sign of $\Re(z^{3/2})=r^{3/2}\cos(3\theta/2)$ determines which
+exponential grows. A term discarded as exponentially small in one
+sector can therefore become exponentially large in the next.
+
+\medskip
+\noindent\textbf{Dominant and recessive terms.}
+Write $f=g+(f-g)$. If $f\sim g$ in a sector, then $f-g=o(g)$ there:
+$g$ is dominant and the remainder is recessive. For two competing
+exponentials, they can become comparable at a sector boundary and
+exchange dominance across it.
+
+More generally, suppose a Liouville--Green approximation has the form
+\[
+    f(z)\sim h(z)\bigl[Ae^{S_1(z)}+Be^{S_2(z)}\bigr],
+    \qquad |z|\to\infty.
+\]
+In a sector where $\Re(S_2-S_1)\to-\infty$, $e^{S_2}$ is recessive
+relative to $e^{S_1}$. In the convention used in this course, a
+\emph{Stokes line} is a curve on which the exponentials have equal
+magnitude,
+\[
+    \boxed{\Re S_1(z)=\Re S_2(z)},\qquad
+    \left|\frac{e^{S_1(z)}}{e^{S_2(z)}}\right|
+       =e^{\Re(S_1(z)-S_2(z))}=1.
+\]
+The exponentials exchange dominance where $\Re(S_1-S_2)$ changes sign
+across the curve. For the Liouville--Green equation $y''=Q(z)y$,
+the two leading exponents are $S_{1,2}(z)=\pm\int^z\sqrt{Q(t)}\,dt$
+with a common choice of base point and branch.
+
+\begin{center}
+    \textbf{End of lecture 15}
+\end{center}
+
 \end{document}
 

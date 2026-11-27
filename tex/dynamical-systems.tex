@@ -4177,5 +4177,168 @@ $\mu$ the stabilities are reversed.
 \textbf{End of lecture 20}
 \end{center}
 
+\newpage
+\noindent At a transcritical bifurcation the two fixed-point branches cross
+and exchange stability, as in a one-dimensional flow.
+\begin{center}
+\includegraphics[width=.33\textwidth]{lecture21/transcritical-branches.png}\\
+{\footnotesize Source: Lecture21.pdf, p.~1 (transcritical branches).}
+\end{center}
+
+\noindent\underline{(iii) Pitchfork.}
+Suppose \(F(-x;\mu)=-F(x;\mu)\). The origin is then a fixed point
+for every \(\mu\), and all even powers of \(x\) vanish in the expansion.
+With \(F_x(0;0)=1\), the leading terms are
+\[
+ F(x;\mu)=x+F_{x\mu}\mu x+\tfrac16 F_{xxx}x^3+\cdots ,
+\]
+where the derivatives are evaluated at \((0,0)\). For nonzero
+\(F_{x\mu}\) and \(F_{xxx}\), the nonzero fixed points satisfy
+\(x^2\sim-6\mu F_{x\mu}/F_{xxx}\) on the side where this is positive.
+Rescaling gives the normal form
+\[
+ x_{n+1}=x_n+x_n(\mu-a x_n^2),\qquad a=\pm1 .
+\]
+The origin has multiplier \(1+\mu\). The branches
+\(x=\pm\sqrt{\mu/a}\) have multiplier \(1-2\mu\).
+For \(a=1\) the pitchfork is supercritical: two stable branches emerge
+for small \(\mu>0\). For \(a=-1\) it is subcritical: two unstable
+branches exist for small \(\mu<0\).
+\begin{center}
+\includegraphics[width=.86\textwidth]{lecture21/pitchfork.png}\\
+{\footnotesize Source: Lecture21.pdf, p.~1 (supercritical and subcritical pitchforks).}
+\end{center}
+
+\newpage
+\noindent\underline{Multiplier \(\lambda=-1\): period-doubling.}
+As the multiplier passes through \(-1\), the fixed point can change
+stability and a period-two orbit can emerge. The two points of this
+orbit appear as distinct branches of fixed points of \(F^2\).
+\begin{center}
+\includegraphics[width=.93\textwidth]{lecture21/period-doubling.png}\\
+{\footnotesize Source: Lecture21.pdf, p.~1 (cobwebs and the two branches of a single 2-cycle).}
+\end{center}
+
+\noindent Place the bifurcation at \((x,\mu)=(0,0)\) and choose
+coordinates with \(F(0;\mu)=0\). On the scale \(x=O(\sqrt{|\mu|})\),
+\[
+ F(x;\mu)=-x+Bx^2+A\mu x+Cx^3+O(\mu^2),\qquad
+ (A,B,C)=\bigl(F_{x\mu},\tfrac12F_{xx},\tfrac16F_{xxx}\bigr)_{(0,0)} .
+\]
+Write \(y=F(x;\mu)\). Then \(y^2=x^2-2Bx^3+O(\mu^2)\) and
+\(y^3=-x^3+O(\mu^2)\). Substituting into the second iterate gives
+\[
+ \begin{aligned}
+ F^2(x;\mu)&=-y+By^2+A\mu y+Cy^3+O(\mu^2)\\
+ &=x-2A\mu x-2(B^2+C)x^3+O(\mu^2).
+ \end{aligned}
+\]
+The quadratic terms cancel. Thus the leading fixed-point equation is
+\(x[A\mu+(B^2+C)x^2]=0\). In the generic case
+\(A(B^2+C)\ne0\), the nonzero solutions satisfy
+\[
+ x_\pm=\pm\sqrt{\frac{-A\mu}{B^2+C}}+O(|\mu|).
+\]
+They exist on the side where the radicand is positive. The map \(F\)
+interchanges them, so the pitchfork of \(F^2\) gives a 2-cycle of \(F\).
+
+\medskip
+\noindent The multipliers at the original fixed point and on the cycle are
+\[
+ F_x(0;\mu)=-1+A\mu+O(\mu^2),\qquad
+ (F^2)_x(x_\pm;\mu)=1+4A\mu+O(|\mu|^{3/2}).
+\]
+The second expression follows by substituting \(x_\pm^2\) into
+\(1-2A\mu-6(B^2+C)x_\pm^2\) to leading order. The stability
+criteria are opposite wherever the cycle exists. For example, if
+\(A<0\), the origin is stable for small \(\mu<0\) and unstable for
+small \(\mu>0\). The cycle is stable if it emerges on the positive
+side (as drawn), and unstable if it exists on the negative side.
+
+\newpage
+\noindent\underline{\S 7\quad Chaos}
+
+\medskip
+\noindent\underline{\S 7.1\quad Introduction.}
+Two features motivate the definition of chaos: arbitrarily close
+initial conditions can eventually separate, and an orbit starting
+in one small open set can reach another. The first limits long-term
+prediction when the initial condition is known only approximately.
+
+\medskip
+\noindent\underline{Sensitive dependence on initial conditions (SDIC).}
+Let \(F:I\to I\) be a continuous map of a bounded interval onto itself,
+and let \(\Lambda\subseteq I\) be invariant. The map has SDIC on
+\(\Lambda\) if there exists \(\delta>0\) such that for every
+\(x\in\Lambda\) and every \(\varepsilon>0\), there exist \(y\in\Lambda\)
+and an integer \(n>0\) with
+\[
+ |y-x|<\varepsilon,\qquad |F^n(y)-F^n(x)|>\delta .
+\]
+The same separation threshold works in every neighbourhood. Only one
+such \(y\) is required in each neighbourhood, and the definition
+specifies no rate of separation.
+
+\medskip
+\noindent\underline{Topological transitivity (TT).}
+For any two nonempty relatively open sets \(U,V\subseteq\Lambda\),
+there exists an integer \(n>0\) such that \(F^n(U)\cap V\ne\varnothing\).
+Thus some orbit starting in \(U\) visits \(V\). On a compact invariant
+interval this yields a dense orbit, which comes arbitrarily close to
+every point. Two disjoint invariant regions with nonempty interiors
+would prevent transitivity if together they covered the space.
+
+\medskip
+\noindent\underline{Example: TT without SDIC.}
+Identify the endpoints of \([0,1]\) to form the circle and take the rotation
+\[
+ x_{n+1}=x_n+\omega\pmod 1,\qquad \omega\notin\mathbb Q .
+\]
+Every forward orbit is dense, so the map is topologically transitive.
+Rotation preserves circular distance at every iterate, ruling out SDIC.
+
+\newpage
+\noindent\underline{Example: SDIC without TT.}
+On \([-1,1]\) consider the piecewise linear map
+\[
+ F(x)=\begin{cases}
+ 2(-1-x),&-1\le x<-\tfrac12,\\
+ 2x,&-\tfrac12\le x\le\tfrac12,\\
+ 2(1-x),&\tfrac12<x\le1 .
+ \end{cases}
+\]
+\begin{center}
+\includegraphics[width=.37\textwidth]{lecture21/piecewise-linear-map.png}\\
+{\footnotesize Source: Lecture21.pdf, p.~4 (the two invariant halves).}
+\end{center}
+\noindent Both \([-1,0]\) and \([0,1]\) are forward invariant. An open
+set strictly on one side can never reach an open set strictly on the
+other, so transitivity fails.
+
+\medskip
+\noindent For a small perturbation \(x_n+\delta_n\), linearisation
+gives \(\delta_{n+1}\simeq F'(x_n)\delta_n\). Here \(|F'|=2\) on
+each linear branch, so separation doubles at each step while the
+two points stay on the same branch. To see SDIC even in the presence
+of folding, subdivide either invariant half into intervals of length
+\(2^{-k}\). Each maps onto the whole half under \(F^k\), since each
+of the two branches on that half covers it. Every neighbourhood of
+\(x\) contains such a subinterval for sufficiently large \(k\).
+Choose \(y\) in it whose image is the endpoint farthest from \(F^k(x)\)
+in the same half. Then \(|F^k(y)-F^k(x)|\ge\tfrac12\).
+
+\medskip
+\noindent\underline{Devaney chaos.}
+A map \(F:\Lambda\to\Lambda\) is chaotic on \(\Lambda\) in the sense of
+Devaney if
+\begin{enumerate}
+\item \(F\) has sensitive dependence on initial conditions on \(\Lambda\).
+\item \(F\) is topologically transitive on \(\Lambda\).
+\item Periodic points of \(F\) are dense in \(\Lambda\).
+\end{enumerate}
+\begin{center}
+\textbf{End of lecture 21}
+\end{center}
+
 \end{document}
 
