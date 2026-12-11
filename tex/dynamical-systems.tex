@@ -4340,5 +4340,226 @@ Devaney if
 \textbf{End of lecture 21}
 \end{center}
 
+\newpage
+\noindent Let \(F:I\to I\) be continuous on an interval and let
+\(x_1<x_2<x_3\) be a 3-cycle. After reflecting the interval if necessary,
+we may take \(F(x_1)=x_2\), \(F(x_2)=x_3\) and \(F(x_3)=x_1\).
+By the intermediate value theorem, \(F(z)=z\) for some
+\(z\in(x_2,x_3)\).
+
+\medskip
+\noindent Since \(F(x_1)=x_2<z<F(x_2)=x_3\), the intermediate value
+theorem gives \(y\in(x_1,x_2)\) with \(F(y)=z\). Now
+\[
+ F^2(y)=F^2(z)=z>y,\qquad F^2(x_2)=F(x_3)=x_1<y.
+\]
+Thus there are \(r\in(y,x_2)\) and \(s\in(x_2,z)\) with
+\(F^2(r)=F^2(s)=y\). Both \(K_1=[y,r]\) and \(K_2=[s,z]\)
+lie in \(J=[y,z]\), and their images under \(F^2\) cover \(J\).
+This gives a horseshoe for \(F^2\), hence geometric chaos.
+\begin{center}
+\includegraphics[width=.33\textwidth]{lecture23/period-three-horseshoe.png}\\
+{\footnotesize Source: Lecture23.pdf, p.~1 (the horseshoe for \(F^2\)).}
+\end{center}
+
+\noindent\underline{\S 7.5\quad Existence of \(N\)-cycles.}
+The horseshoe gives cycles of all periods for \(F^2\). We can also
+show that \(F\) itself has cycles of all periods.
+
+\medskip
+\noindent\underline{Lemma.}
+If \(F\) is continuous and \(V\subseteq F(U)\), where \(U,V\) are closed
+intervals, there is a closed interval \(K\subseteq U\) with \(F(K)=V\).
+\begin{center}
+\includegraphics[width=.30\textwidth]{lecture23/interval-image.png}\\
+{\footnotesize Source: Lecture23.pdf, p.~1 (an interval mapping onto \(V\)).}
+\end{center}
+
+\newpage
+\noindent\underline{Theorem.}
+If a continuous map \(F:I\to I\) of an interval has a 3-cycle, then it
+has an \(N\)-cycle for every integer \(N\geq 1\).
+
+\medskip
+\noindent\underline{Proof.}
+As above, assume \(x_1=F(x_3)<x_2=F(x_1)<x_3=F(x_2)\).
+For \(N=1\), \(F(x)-x\) changes sign on \((x_2,x_3)\), so there
+is a fixed point there. For \(N>1\), let
+\(I_L=[x_1,x_2]\) and \(I_R=[x_2,x_3]\). Then
+\[
+ F(I_L)\supseteq I_R,\qquad F(I_R)\supseteq I_L\cup I_R .
+\]
+\begin{center}
+\includegraphics[width=.28\textwidth]{lecture23/three-cycle-intervals.png}
+\qquad
+\includegraphics[width=.36\textwidth]{lecture23/three-cycle-coverings.png}\\
+{\footnotesize Source: Lecture23.pdf, p.~2 (the 3-cycle and the interval coverings).}
+\end{center}
+
+\noindent Choose \(J_N=I_R\). The lemma gives an interval
+\(J_{N-1}\subseteq I_L\) such that \(F(J_{N-1})=J_N\).
+Working backwards, take \(J_{N-2},\ldots,J_0\subseteq I_R\) with
+\(F(J_i)=J_{i+1}\). Each choice is possible because
+\(J_{i+1}\subseteq F(I_R)\).
+
+\medskip
+\noindent It follows that \(F^N(J_0)=J_N=I_R\), so there are
+\(a,b\in J_0\) with \(F^N(a)=x_2\) and \(F^N(b)=x_3\).
+Since \(a,b\in I_R\), we have \(F^N(a)\leq a\) and
+\(F^N(b)\geq b\). Continuity gives \(z\) between \(a\) and \(b\)
+with \(F^N(z)=z\).
+\begin{center}
+\includegraphics[width=.32\textwidth]{lecture23/return-interval.png}\\
+{\footnotesize Source: Lecture23.pdf, p.~2 (a fixed point of \(F^N\) in \(J_0\)).}
+\end{center}
+
+\newpage
+\noindent To show that \(z\) has least period \(N\), note that
+\[
+ z,F(z),\ldots,F^{N-2}(z)\in I_R,\qquad F^{N-1}(z)\in I_L.
+\]
+If the least period were \(d<N\), then
+\(F^{N-1}(z)=F^{N-1-d}(z)\) would lie in \(I_L\cap I_R=\{x_2\}\).
+This would give \(z=F^N(z)=x_3\) and \(F(z)=x_1\).
+For \(N=2\) this contradicts \(F^{N-1}(z)=x_2\), and for \(N>2\)
+it contradicts \(F(z)\in I_R\). Therefore the \(N\) points of the
+orbit are distinct. \(\square\)
+
+\medskip
+\noindent The coverings can be represented by a directed graph,
+with an arrow \(U\to V\) when \(F(U)\supseteq V\). Closed paths
+give periodic orbits by the same interval construction. The
+3-cycle graph has a loop at \(I_R\) giving the fixed point in
+\(I_R\), and it has no closed path using only \(I_L\).
+\begin{center}
+\includegraphics[width=.53\textwidth]{lecture23/three-cycle-graph.png}\\
+{\footnotesize Source: Lecture23.pdf, p.~3 (the directed graph of the coverings).}
+\end{center}
+
+\noindent\underline{Example.}
+For the 4-cycle drawn below, the points are ordered
+\(x_1<x_3<x_2<x_4\). The covering graph gives a fixed point in
+\(I_B\) and a 2-cycle visiting \(I_A\) and \(I_C\).
+\begin{center}
+\includegraphics[width=.66\textwidth]{lecture23/four-cycle-graph.png}\\
+{\footnotesize Source: Lecture23.pdf, p.~3 (a 4-cycle and its covering graph).}
+\end{center}
+
+\newpage
+\noindent\underline{Sharkovskii's theorem.}
+If \(F:\mathbb R\to\mathbb R\) is continuous, \(F\) has a \(k\)-cycle and
+\(\ell\triangleleft k\) in the following ordering, then \(F\) has an
+\(\ell\)-cycle.
+\[
+\begin{aligned}
+ &1\triangleleft 2\triangleleft 2^2\triangleleft 2^3
+      \triangleleft 2^4\triangleleft\cdots\\
+ &\hspace{2em}\vdots\\
+ &\cdots\triangleleft 2^2\cdot 9\triangleleft 2^2\cdot 7
+      \triangleleft 2^2\cdot 5\triangleleft 2^2\cdot 3\\
+ &\cdots\triangleleft 2\cdot 9\triangleleft 2\cdot 7
+      \triangleleft 2\cdot 5\triangleleft 2\cdot 3\\
+ &\cdots\triangleleft 9\triangleleft 7\triangleleft 5
+      \triangleleft 3 .
+\end{aligned}
+\]
+The powers of two come first in increasing order. Each remaining
+block contains a fixed power of two times the odd integers at least
+\(3\), in decreasing order. Blocks with larger powers of two precede
+blocks with smaller powers of two.
+
+\begin{itemize}
+\item A 3-cycle implies cycles of every period and gives a horseshoe for \(F^2\).
+\item The fixed point is the first period in the ordering, so every
+      cycle implies a fixed point. A fixed point alone gives no other
+      period by this theorem.
+\item If \(k\) is not a power of two, choose \(\ell\) with
+      \(3\ell\triangleleft k\). For example, for \(k=2^a m\) with
+      \(m\ge 3\) odd, take \(\ell=2^{a+1}\). The theorem gives a
+      \(3\ell\)-cycle of \(F\), so \(F^\ell\) has a 3-cycle and
+      \(F^{2\ell}\) has a horseshoe. Thus a cycle of period other than a
+      power of two implies chaos for an iterate of \(F\).
+\end{itemize}
+\begin{center}
+\includegraphics[width=.49\textwidth]{lecture23/iterate-three-cycle.png}\\
+{\footnotesize Source: Lecture23.pdf, p.~4 (taking every \(\ell\)-th point of a cycle).}
+\end{center}
+
+\noindent\underline{\S 7.6\quad Tent map.}
+The tent map depends on a parameter \(\mu>0\):
+\[
+ F(x)=
+ \begin{cases}
+   \mu x,&0\leq x\leq\tfrac12,\\
+   \mu(1-x),&\tfrac12<x\leq 1.
+ \end{cases}
+\]
+\begin{center}
+\includegraphics[width=.29\textwidth]{lecture23/tent-map.png}\\
+{\footnotesize Source: Lecture23.pdf, p.~4 (the tent map).}
+\end{center}
+
+\newpage
+\noindent\underline{(i) \(0<\mu<1\).}
+Here \(F(x)\leq\mu x\), so the only fixed point is \(x=0\).
+It is stable, with multiplier \(\mu<1\).
+
+\medskip
+\noindent\underline{(ii) \(\mu=1\).}
+Every point in \([0,\tfrac12]\) is fixed. If \(x>\tfrac12\), a
+single iteration sends \(x\) to \(1-x\in[0,\tfrac12)\).
+\begin{center}
+\includegraphics[width=.32\textwidth]{lecture23/tent-small-parameter.png}
+\qquad
+\includegraphics[width=.30\textwidth]{lecture23/tent-parameter-one.png}\\
+{\footnotesize Source: Lecture23.pdf, p.~5 (the regimes \(0<\mu<1\) and \(\mu=1\)).}
+\end{center}
+
+\noindent\underline{(iii) \(\mu>2\).}
+There is a horseshoe with
+\[
+ J=[0,1],\qquad K_1=[0,1/\mu],\qquad K_2=[1-1/\mu,1].
+\]
+The intervals \(K_1,K_2\) are disjoint subsets of \(J\), and
+\(F(K_1)=F(K_2)=J\).
+\begin{center}
+\includegraphics[width=.36\textwidth]{lecture23/tent-horseshoe.png}\\
+{\footnotesize Source: Lecture23.pdf, p.~5 (the two branches covering \(J\)).}
+\end{center}
+
+\newpage
+\noindent\underline{(iv) \(1<\mu<2\).}
+The fixed points are \(0\) and \(\mu/(1+\mu)\). Both are unstable
+because the magnitude of the multiplier is \(\mu>1\).
+Consider the interval
+\[
+ J=[F^2(\tfrac12),F(\tfrac12)]
+   =\bigl[\mu(1-\tfrac{\mu}{2}),\,\tfrac{\mu}{2}\bigr].
+\]
+Points above \(J\) map below \(J\). Positive points below \(J\)
+eventually enter it, since they are multiplied by \(\mu>1\) up to
+that time. Once an orbit enters \(J\), it stays there.
+\begin{center}
+\includegraphics[width=.39\textwidth]{lecture23/tent-invariant-interval.png}\\
+{\footnotesize Source: Lecture23.pdf, p.~5 (the invariant interval \(J\)).}
+\end{center}
+
+\noindent The second iterate is
+\[
+ F^2(x)=
+ \begin{cases}
+ \mu^2x,&0\leq x\leq\tfrac{1}{2\mu},\\
+ \mu(1-\mu x),&\tfrac{1}{2\mu}<x\leq\tfrac12,\\
+ \mu[1-\mu(1-x)],&\tfrac12<x<1-\tfrac{1}{2\mu},\\
+ \mu^2(1-x),&1-\tfrac{1}{2\mu}\leq x\leq 1.
+ \end{cases}
+\]
+Every fixed point \(x^*\) of \(F\) is also fixed by \(F^2\), since
+\(F^2(x^*)=F(F(x^*))=F(x^*)=x^*\).
+
+\begin{center}
+\textbf{End of lecture 23}
+\end{center}
+
 \end{document}
 

@@ -4574,4 +4574,252 @@ therefore does not determine the original amplitudes.
     \textbf{End of lecture 22}
 \end{center}
 
+Measuring $s$ on many identically prepared copies of $|\psi\rangle$
+would allow us to estimate $|\alpha|^2$ and $|\beta|^2$ from the outcome
+frequencies. Can we make faithful copies given a single arbitrary
+quantum state?
+
+\paragraph{No-cloning theorem.}
+Suppose a quantum copier is described by a unitary operator $U$ and uses
+a fixed blank state $|b\rangle$. To copy arbitrary inputs it would have
+to satisfy
+\begin{align*}
+    U(|\psi\rangle\otimes|b\rangle)
+        &=|\psi\rangle\otimes|\psi\rangle,\\
+    U(|\phi\rangle\otimes|b\rangle)
+        &=|\phi\rangle\otimes|\phi\rangle.
+\end{align*}
+All states are normalised. Since $U$ preserves inner products,
+\[
+    \langle\phi|\psi\rangle\langle b|b\rangle
+        =\langle\phi|\psi\rangle^2.
+\]
+Thus $\langle\phi|\psi\rangle=0$ or $1$ in this formulation. A Hilbert
+space of dimension greater than one contains pairs with
+$0<|\langle\phi|\psi\rangle|<1$, so a single unitary copier cannot copy
+arbitrary states.
+
+\subsection*{8.2 Density Operators \& Hidden Sectors}
+
+Suppose measurements access only one part of a quantum system. Write its
+state space as $V=U\otimes W$, where $U$ is the observed sector and $W$
+is the hidden sector. Let $\{|\psi_i\rangle\}$ and $\{|\phi_a\rangle\}$
+be orthonormal bases of $U$ and $W$ respectively. A normalised state in
+$V$ has the form
+\[
+    |\Psi\rangle=\sum_{i,a}\alpha_{ia}|\psi_i\rangle\otimes|\phi_a\rangle,
+    \qquad
+    \sum_{i,a}|\alpha_{ia}|^2=1.
+\]
+An observable $Q$ on $U$ acts on the full space as $Q\otimes I_W$.
+Using $\langle\phi_b|\phi_a\rangle=\delta_{ab}$ gives
+\begin{align*}
+    \langle Q\rangle_\Psi
+        &=\langle\Psi|Q\otimes I_W|\Psi\rangle\\
+        &=\sum_{i,a,j,b}\alpha_{jb}^*\alpha_{ia}
+          \langle\psi_j|Q|\psi_i\rangle\delta_{ab}\\
+        &=\sum_{i,j}\beta_{ij}\langle\psi_j|Q|\psi_i\rangle,
+        \qquad \beta_{ij}=\sum_a\alpha_{ia}\alpha_{ja}^*.
+\end{align*}
+The matrix $\beta=\alpha\alpha^\dagger$ is Hermitian and positive
+semidefinite, and $\sum_i\beta_{ii}=\sum_{i,a}|\alpha_{ia}|^2=1$.
+Hence a unitary matrix $S$ diagonalises it:
+\[
+    S^\dagger\beta S=\operatorname{diag}(p_i),
+    \qquad p_i\geq 0,\qquad \sum_i p_i=1.
+\]
+The states $|\chi_i\rangle=\sum_j|\psi_j\rangle S_{ji}$ form a new
+orthonormal basis of $U$. In this basis,
+\[
+    \langle Q\rangle_\Psi=\sum_i p_i\langle Q\rangle_{\chi_i},
+    \qquad \langle Q\rangle_{\chi_i}=\langle\chi_i|Q|\chi_i\rangle.
+\]
+The effect of the hidden sector on measurements in $U$ is represented by
+the probability distribution $\{p_i\}$ over these states. This
+description is useful in quantum statistical mechanics.
+
+If more than one $p_i$ is non-zero, the state of $U$ is a
+\emph{mixed state}. For the joint pure state considered here, this
+occurs exactly when $|\Psi\rangle$ is \emph{entangled} across $U$ and $W$,
+meaning that it cannot be written as a single tensor product. Indeed,
+the number of non-zero $p_i$ is the rank of $\alpha\alpha^\dagger$,
+which equals the rank of the coefficient matrix $\alpha$. A rank-one
+coefficient matrix factorises as $\alpha_{ia}=u_iw_a$, giving a product
+state. For example, if $|\Psi\rangle=|\chi_1\rangle\otimes|\phi_1\rangle$,
+then $p_1=1$ and all other $p_i$ vanish. The state of $U$ is then a
+\emph{pure state}.
+
+\paragraph{Density and reduced density operators.}
+For an operator $A$ on $V$, its trace is
+\[
+    \operatorname{Tr}_V(A)=\sum_n\langle n|A|n\rangle,
+\]
+where $\{|n\rangle\}$ is any orthonormal basis of $V$. The
+\emph{density operator} for $|\Psi\rangle$ is
+$\rho=|\Psi\rangle\langle\Psi|$. For an observable $Q$ on $V$,
+\[
+    \langle Q\rangle_\Psi=\langle\Psi|Q|\Psi\rangle
+        =\operatorname{Tr}_V(Q\rho),
+    \qquad \operatorname{Tr}_V(\rho)=1.
+\]
+For $V=U\otimes W$, the \emph{reduced density operator} on $U$ is the
+partial trace of $\rho$ over $W$:
+\begin{align*}
+    \bar{\rho}
+        &=\operatorname{Tr}_W(\rho)
+          =\sum_{i,j,a}\alpha_{ia}\alpha_{ja}^*|\psi_i\rangle\langle\psi_j|\\
+        &=\sum_i p_i|\chi_i\rangle\langle\chi_i|.
+\end{align*}
+For an observable $Q$ on $U$, the expectation value can now be computed
+entirely in the observed sector:
+\[
+    \langle Q\rangle_\Psi
+        =\operatorname{Tr}_V\bigl((Q\otimes I_W)\rho\bigr)
+        =\operatorname{Tr}_U(Q\bar{\rho}).
+\]
+
+\begin{center}
+    \textbf{End of lecture 23}
+\end{center}
+
+\subsection*{8.3 EPR Experiments \& Bell's Inequality}
+
+In the spin version of the Einstein--Podolsky--Rosen (EPR) thought
+experiment, two spin-$\tfrac12$ particles are prepared in the entangled
+singlet state
+\[
+    |\Psi\rangle
+        =\frac{1}{\sqrt{2}}
+          \bigl(|\uparrow\rangle|\downarrow\rangle
+                -|\downarrow\rangle|\uparrow\rangle\bigr).
+\]
+Alice and Bob measure spin components of the first and second particles,
+respectively. We omit the factor $\hbar/2$, so the observables are
+components of $\boldsymbol{\sigma}^A$ and $\boldsymbol{\sigma}^B$ with
+outcomes $\pm1$. The particles can be carried far apart while retaining
+the joint spin state.
+
+If Alice measures $\sigma_z^A$ and obtains $+1$, the state collapses to
+$|\uparrow\rangle|\downarrow\rangle$. A subsequent measurement of
+$\sigma_z^B$ gives $-1$ with probability one, conditional on Alice's
+outcome. Without that information Bob sees the two outcomes with equal
+probability. To learn Alice's result he needs a signal from her, so the
+correlation does not violate causality. Could the spin components
+instead have definite, correlated values from the moment the particles
+are created, with a classical probability distribution accounting for
+the different outcomes?
+
+\paragraph{Spin measurements along different directions.}
+For one particle, consider the unit vector
+$\mathbf n=(\sin\theta,0,\cos\theta)$ in the $xz$-plane. In the
+$\sigma_z$ eigenbasis, the corresponding spin component is
+\[
+    \sigma_\theta=\mathbf n\cdot\boldsymbol{\sigma}
+        =\begin{pmatrix}
+            \cos\theta & \sin\theta\\
+            \sin\theta & -\cos\theta
+        \end{pmatrix}.
+\]
+Its eigenstates with eigenvalues $+1$ and $-1$, respectively, are
+\begin{align*}
+    |\uparrow_\theta\rangle
+        &=\cos\frac{\theta}{2}|\uparrow\rangle
+          +\sin\frac{\theta}{2}|\downarrow\rangle,\\
+    |\downarrow_\theta\rangle
+        &=-\sin\frac{\theta}{2}|\uparrow\rangle
+          +\cos\frac{\theta}{2}|\downarrow\rangle.
+\end{align*}
+For directions at angles $\theta$ and $\phi$, the squared overlaps
+depend only on their relative angle:
+\begin{align*}
+    |\langle\uparrow_\theta|\uparrow_\phi\rangle|^2
+        =|\langle\downarrow_\theta|\downarrow_\phi\rangle|^2
+        &=\cos^2\frac{\theta-\phi}{2},\\
+    |\langle\uparrow_\theta|\downarrow_\phi\rangle|^2
+        =|\langle\downarrow_\theta|\uparrow_\phi\rangle|^2
+        &=\sin^2\frac{\theta-\phi}{2}.
+\end{align*}
+Taking $\phi=0$ gives the overlaps with the $z$-axis eigenstates.
+
+The singlet has total spin zero and is invariant under a common rotation
+of the two spins. In the rotated basis it takes the same form,
+\[
+    |\Psi\rangle
+        =\frac{1}{\sqrt{2}}
+          \bigl(|\uparrow_\theta\rangle|\downarrow_\theta\rangle
+                -|\downarrow_\theta\rangle|\uparrow_\theta\rangle\bigr).
+\]
+Thus the outcomes are perfectly anticorrelated when both measurements
+use the same direction. Alice and Bob can each choose among the
+directions $z$, $\theta$ and $\phi$. For example, Alice gets $+1$ along
+$z$ with probability $\tfrac12$, leaving Bob's spin in
+$|\downarrow\rangle$. Bob then gets $-1$ along $\theta$ with conditional
+probability $|\langle\downarrow_\theta|\downarrow\rangle|^2$.
+Applying the same argument to the other settings gives
+\begin{equation}
+    \begin{aligned}
+        P(\sigma_z^A=+1,\sigma_\theta^B=-1)
+            &=\frac12\cos^2\frac{\theta}{2},\\
+        P(\sigma_z^A=-1,\sigma_\phi^B=+1)
+            &=\frac12\cos^2\frac{\phi}{2},\\
+        P(\sigma_\theta^A=+1,\sigma_\phi^B=+1)
+            &=\frac12\sin^2\frac{\theta-\phi}{2}.
+    \end{aligned}
+    \tag{$*$}
+\end{equation}
+
+\paragraph{Bell's inequality.}
+Suppose each pair is assigned six classical values
+$s_z^A,s_\theta^A,s_\phi^A,s_z^B,s_\theta^B,s_\phi^B\in\{+1,-1\}$ at
+creation. The outcome on each side is the assigned value for its chosen
+direction, independent of the setting on the other side. To reproduce
+the perfect anticorrelation the distribution must have
+$s_d^B=-s_d^A$ for $d=z,\theta,\phi$ with probability one. It therefore
+suffices to write $p(a,b,c)$ for the probability that
+$(s_z^A,s_\theta^A,s_\phi^A)=(a,b,c)$.
+
+Summing over the unspecified value of $s_z^A$, then using the
+nonnegativity of $p$, gives
+\begin{align*}
+    P(s_\theta^A=+1,s_\phi^A=-1)
+        &=p(1,1,-1)+p(-1,1,-1)\\
+        &\leq p(1,1,-1)+p(1,1,1)
+               +p(-1,1,-1)+p(-1,-1,-1)\\
+        &=P(s_z^A=+1,s_\theta^A=+1)
+          +P(s_z^A=-1,s_\phi^A=-1).
+\end{align*}
+Using the anticorrelation to express each term in terms of one
+measurement by Alice and one by Bob yields a form of \emph{Bell's
+inequality},
+\begin{equation}
+    \begin{aligned}
+        P(s_\theta^A=+1,s_\phi^B=+1)
+        &\leq P(s_z^A=+1,s_\theta^B=-1)
+             +P(s_z^A=-1,s_\phi^B=+1).
+    \end{aligned}
+    \tag{$**$}
+\end{equation}
+
+If the classical model reproduced the quantum probabilities, substituting
+$(*)$ into $(**)$ would require
+\[
+    \sin^2\frac{\theta-\phi}{2}
+        \leq \cos^2\frac{\theta}{2}+\cos^2\frac{\phi}{2}
+\]
+for all $\theta$ and $\phi$. Taking $\theta=3\pi/4$ and $\phi=3\pi/2$
+would give
+\[
+    \sin^2\frac{3\pi}{8}-\cos^2\frac{3\pi}{8}
+        \leq \cos^2\frac{3\pi}{4},
+    \qquad\text{or}\qquad
+    \frac{1}{\sqrt{2}}\leq\frac12,
+\]
+which is false. Hence no classical joint distribution of these
+preassigned local spin values reproduces the singlet probabilities for
+all three settings.
+
+\begin{center}
+    \textbf{End of lecture 24}
+\end{center}
+
 \end{document}

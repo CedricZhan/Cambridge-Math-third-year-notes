@@ -3094,4 +3094,107 @@ Thus
 \textbf{End of lecture 15}
 \end{center}
 
+\subsection*{4.8 Hedging a terminal-value option in the Black--Scholes model}
+
+\subsubsection*{Discrete-time replication}
+
+In a discrete-time market $(S_n^0,S_n)_{0\leq n\leq T}$, write
+$X_n=S_n/S_n^0$ for the discounted stock price and $D=C/S_T^0$
+for the discounted payoff of a claim $C$. The claim is replicable
+if there are an initial capital $V_0$ and a predictable strategy
+$(\theta_n)_{1\leq n\leq T}$ such that
+\[
+D=V_0+\sum_{n=1}^T\theta_n(X_n-X_{n-1}).
+\]
+The holding $\theta_n$ is chosen using $\mathcal F_{n-1}$ and held
+from time $n-1$ to time $n$. The remaining wealth is held in the
+risk-free asset, so the sum is the discounted gain from self-financing
+trading.
+\begin{center}
+\includegraphics[width=.40\textwidth]{figures/financial-lecture16/trading-periods.png}\par\smallskip
+{\small Period $n$ is the interval between times $n-1$ and $n$.}
+\end{center}
+
+\subsubsection*{The discounted option value}
+
+In the Black--Scholes model, $S_t^0=e^{rt}$. Under $\mathbb P^*$,
+\[
+S_t=S_0e^{\sigma B_t^*+\mu^*t},
+\qquad \mu^*=r-\tfrac12\sigma^2,
+\]
+where $B^*$ is a standard Brownian motion under $\mathbb P^*$.
+For a terminal-value claim $C=f(S_T)$, assume $f$ is continuous and
+of polynomial growth as in Proposition~4.2. Its time-$t$ value when
+$S_t=s$ is
+\[
+\begin{aligned}
+V(t,s)
+&=e^{-r(T-t)}\mathbb E^*[f(S_T)\mid S_t=s]\\
+&=e^{-r(T-t)}\mathbb E^*\!\left[
+     f\!\left(se^{\sigma B_{T-t}^*+\mu^*(T-t)}\right)\right],
+\end{aligned}
+\]
+where the second equality uses the law of the Brownian increment
+over $[t,T]$. By Proposition~4.2,
+\[
+\mathcal LV
+=\partial_tV+\tfrac12\sigma^2s^2\partial_{ss}V
+  +rs\partial_sV-rV=0,\qquad V(T,s)=f(s).
+\]
+\begin{center}
+\includegraphics[width=.40\textwidth]{figures/financial-lecture16/terminal-condition.png}\par\smallskip
+{\small The terminal condition supplies the data at $t=T$.}
+\end{center}
+
+Set $X_t=S_t/S_t^0=e^{-rt}S_t$. By the Markov property of $S$, the
+discounted option value is the $\mathbb P^*$-martingale
+\[
+M_t=e^{-rt}V(t,S_t)
+=\mathbb E^*[e^{-rT}C\mid\mathcal F_t].
+\]
+
+\subsubsection*{It\^o's formula and the delta hedge}
+
+The product rule gives
+\[
+dX_t=e^{-rt}\,dS_t-rX_t\,dt=\sigma X_t\,dB_t^*.
+\]
+The first equality can also be written in integral form as
+\[
+X_t=X_0+\int_0^t e^{-ru}\,dS_u-r\int_0^t X_u\,du.
+\]
+For $t<T$, It\^o's formula and $d[S]_t=\sigma^2S_t^2\,dt$ give
+\[
+\begin{aligned}
+dM_t
+&=e^{-rt}\partial_sV(t,S_t)\,dS_t\\
+&\quad+e^{-rt}\left[\partial_tV(t,S_t)
+       +\tfrac12\sigma^2 S_t^2\partial_{ss}V(t,S_t)
+       -rV(t,S_t)\right]\,dt\\
+&=\partial_sV(t,S_t)\,dX_t+e^{-rt}(\mathcal LV)(t,S_t)\,dt\\
+&=\partial_sV(t,S_t)\,dX_t.
+\end{aligned}
+\]
+The $dt$ term also vanishes by uniqueness of the local martingale
+and finite-variation decomposition, since $M$ and $X$ are martingales
+under $\mathbb P^*$.
+
+Define the \emph{delta} by $\Delta(t,s)=\partial_sV(t,s)$.
+Integrating and using the continuity of $M$ at $T$ gives
+\[
+\boxed{e^{-rT}f(S_T)=M_T
+=V_0+\int_0^T\Delta(t,S_t)\,dX_t},
+\qquad
+V_0=M_0=\mathbb E^*[e^{-rT}f(S_T)].
+\]
+This is the continuous-time counterpart of the discounted gain
+formula above. Starting from $V_0$, the self-financing strategy
+holds $\theta_t=\Delta(t,S_t)$ shares at time $t<T$ and invests
+the remaining value $V(t,S_t)-\theta_tS_t$ in the risk-free asset.
+Its time-$T$ value is $f(S_T)$.
+
+\begin{center}
+\textbf{End of lecture 16}
+\end{center}
+
 \end{document}

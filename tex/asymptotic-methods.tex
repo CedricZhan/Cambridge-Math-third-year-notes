@@ -3344,5 +3344,165 @@ with a common choice of base point and branch.
     \textbf{End of lecture 15}
 \end{center}
 
+\newpage
+\subsection*{(a) Stokes and anti-Stokes lines (continued)}
+
+In the Liouville--Green approximation
+$f(z)\sim h(z)[Ae^{S_1(z)}+Be^{S_2(z)}]$, the exponents $S_1,S_2$
+can have branch points even when $f$ is entire. The coefficients
+$A$ and $B$ can therefore take different values in different sectors.
+One switches the coefficient of the recessive term along a ray where
+the magnitudes of the two exponentials are most disparate. In the
+course convention an \emph{anti-Stokes line} is defined by
+\[
+    \boxed{\Im S_1(z)=\Im S_2(z)}.
+\]
+Some authors interchange the names of Stokes and anti-Stokes lines.
+
+\medskip
+\noindent\textbf{Airy's equation.}
+For $y''=zy$, take $S_{1,2}=\mp\zeta$ with $\zeta=\tfrac23z^{3/2}$.
+The two kinds of ray from the turning point $z=0$ are
+\begin{align*}
+    \text{Stokes:}\quad \Re(z^{3/2})=0
+        &\quad\Longrightarrow\quad \arg z=\tfrac{\pi}{3},\ \pi,\ \tfrac{5\pi}{3},\\
+    \text{Anti-Stokes:}\quad \Im(z^{3/2})=0
+        &\quad\Longrightarrow\quad \arg z=0,\ \tfrac{2\pi}{3},\ \tfrac{4\pi}{3}.
+\end{align*}
+The blue rays in the board sketches are the anti-Stokes lines. For
+$y\sim z^{-1/4}(Ae^{-\zeta}+Be^\zeta)$, take principal powers and
+write $c=1/(2\sqrt{\pi})$. The sector coefficients are
+\[
+    \begin{array}{c|cc}
+        \theta=\arg z & (A,B)\text{ for }\operatorname{Ai}(z)
+                     & (A,B)\text{ for }\operatorname{Bi}(z) \\ \hline
+        0<\theta<2\pi/3      & (c,0)  & (ic,2c) \\
+        -2\pi/3<\theta<0     & (c,0)  & (-ic,2c) \\
+        2\pi/3<\theta<\pi    & (c,ic) & (ic,c) \\
+        -\pi<\theta<-2\pi/3  & (c,-ic)& (-ic,c)
+    \end{array}
+\]
+The two parts of the left-hand sector are written separately to show
+the upper and lower sides of the principal branch cut.
+\begin{center}
+    \pdfximage width 0.53\linewidth {figures/asymptotic-lecture16/airy-rays.png}
+    \leavevmode\pdfrefximage\pdflastximage\hfill
+    \pdfximage width 0.42\linewidth {figures/asymptotic-lecture16/airy-coefficients.png}
+    \pdfrefximage\pdflastximage
+\end{center}
+
+\newpage
+\subsection*{(b) Superasymptotics}
+
+An optimally truncated divergent asymptotic series is cut off just
+after a term of least magnitude. The resulting
+\emph{superasymptotic approximation} typically has an exponentially
+small error, $O(e^{-ax})$ as $x\to+\infty$ for some $a>0$.
+
+\medskip
+\noindent\textbf{Example 1. Stieltjes integral.}
+For $\epsilon>0$ and $\epsilon\to0^+$, the finite geometric expansion
+of the integrand gives
+\begin{align*}
+    I(\epsilon)&=\int_0^\infty\frac{e^{-t}}{1+\epsilon t}\,dt
+        =\sum_{n=0}^N a_n+E_N,\qquad a_n=(-1)^n n!\epsilon^n,\\
+    E_N&=\int_0^\infty\frac{e^{-t}(-\epsilon t)^{N+1}}{1+\epsilon t}\,dt,
+         \qquad |E_N|\le \epsilon^{N+1}(N+1)!.
+\end{align*}
+The ratio $|a_{n+1}/a_n|=(n+1)\epsilon$ first exceeds $1$ at
+$n=\lfloor 1/\epsilon\rfloor$. Thus one may retain terms through
+$N=\lfloor 1/\epsilon\rfloor$. When $1/\epsilon$ is an integer,
+the two consecutive least terms have equal magnitude. The board's
+choice $N+1=\lfloor1/\epsilon\rfloor$ minimises the bound by making the
+first omitted term a least term. In either case $N+1=1/\epsilon+O(1)$,
+and Stirling's formula gives
+\[
+    |E_N|=O\!\left(\sqrt{\epsilon}\,e^{-1/\epsilon}\right).
+\]
+
+\medskip
+\noindent\textbf{Example 2. Airy function.}
+For $z\to+\infty$ and $\zeta=\tfrac23 z^{3/2}$, the expansion is
+\[
+    \operatorname{Ai}(z)\sim\frac{e^{-\zeta}}{4\pi^{3/2}z^{1/4}}
+        \sum_{n=0}^{\infty}c_n,\qquad
+    c_n=\frac{\Gamma(n+\tfrac56)\Gamma(n+\tfrac16)}
+              {n!(-2\zeta)^n}.
+\]
+The series diverges for fixed $z$. The first index $n$ at which
+$|c_n/c_{n+1}|<1$ gives a least term. Using the gamma recurrence,
+\[
+    \left|\frac{c_n}{c_{n+1}}\right|
+       =\frac{2\zeta(n+1)}{(n+\tfrac56)(n+\tfrac16)}.
+\]
+Truncate at $N=2\zeta+O(1)$ and write
+$\operatorname{Ai}(z)=\frac{e^{-\zeta}}{4\pi^{3/2}z^{1/4}}
+(\sum_{n=0}^N c_n+E_N)$. On the positive real axis the Airy
+remainder is bounded by the first neglected term
+(\href{https://dlmf.nist.gov/9.7.iii}{DLMF \S9.7(iii)}).
+The gamma ratio and Stirling's formula give
+\[
+    |E_N|\le |c_{N+1}|=
+    \frac{\Gamma(N+\tfrac{11}{6})\Gamma(N+\tfrac76)}
+         {\Gamma(N+2)(2\zeta)^{N+1}}
+    =O\!\left((2\zeta)^{-1/2}e^{-2\zeta}\right).
+\]
+Here the gamma quotient is asymptotic to $\Gamma(N+1)$.
+
+\newpage
+\subsection*{(c) Hyperasymptotics}
+
+A \emph{hyperasymptotic approximation} improves a superasymptotic
+approximation by expanding its remainder and optimally truncating
+that new series. Repeating this procedure gives further expansions.
+
+\medskip
+\noindent\textbf{Stieltjes integral revisited.}
+Start with $N+1=\lfloor 1/\epsilon\rfloor$. The magnitude of the
+integrand in $E_N$ is proportional to
+$g(t)=e^{-t}t^{N+1}/(1+\epsilon t)$. Its maximum occurs where
+\[
+    \frac{g'(t)}{g(t)}
+       =-1+\frac{N+1}{t}-\frac{\epsilon}{1+\epsilon t}=0
+    \quad\Longleftrightarrow\quad
+    \epsilon t^2+(1-N\epsilon)t-(N+1)=0.
+\]
+The positive root is $t=\epsilon^{-1}+O(1)$ as $\epsilon\to0^+$.
+To approximate the integrand near this maximum, expand around
+$\epsilon t=1$. With $q=(1-\epsilon t)/2$ the finite geometric
+identity gives
+\[
+    \frac{1}{1+\epsilon t}
+       =\frac{1}{2(1-q)}
+       =\frac12\sum_{k=0}^M q^k+\frac{q^{M+1}}{1+\epsilon t}.
+\]
+Inserting this into the integral for $E_N$ gives
+\begin{align*}
+    I(\epsilon)&=\sum_{n=0}^N a_n+\sum_{k=0}^M b_k+D_{NM}(\epsilon),\\
+    b_k&=\frac12\int_0^\infty e^{-t}(-\epsilon t)^{N+1}
+                          \left(\frac{1-\epsilon t}{2}\right)^k\,dt,\\
+    D_{NM}(\epsilon)&=\int_0^\infty
+          \frac{e^{-t}(-\epsilon t)^{N+1}}{1+\epsilon t}
+          \left(\frac{1-\epsilon t}{2}\right)^{M+1}\,dt.
+\end{align*}
+Expanding the powers inside the integrals gives
+\begin{align*}
+    b_0 &= \tfrac12 a_{N+1},\\
+    b_1 &= \tfrac14 a_{N+1}+\tfrac14 a_{N+2},\\
+    b_2 &= \tfrac18 a_{N+1}+\tfrac14 a_{N+2}+\tfrac18 a_{N+3}.
+\end{align*}
+Optimally truncate the new series in $k$. The board sketch for
+$\epsilon=0.1$ shows the error versus the total number of retained
+terms. The first minimum comes from the original series, and a lower
+minimum comes from adding the optimally truncated correction.
+\begin{center}
+    \pdfximage width 0.60\linewidth {figures/asymptotic-lecture16/stieltjes-errors.png}
+    \leavevmode\pdfrefximage\pdflastximage
+\end{center}
+
+\begin{center}
+    \textbf{End of lecture 16}
+\end{center}
+
 \end{document}
 
