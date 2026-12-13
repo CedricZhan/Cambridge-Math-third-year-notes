@@ -4561,5 +4561,206 @@ Every fixed point \(x^*\) of \(F\) is also fixed by \(F^2\), since
 \textbf{End of lecture 23}
 \end{center}
 
+\newpage
+\noindent The second iterate of the tent map contains a smaller tent.
+For \(1<\mu<2\), let \(x_0\) be the nonzero fixed point and take the
+successive preimages
+\[
+ x_0=\frac{\mu}{1+\mu},\qquad
+ x_{-1}=\frac{1}{1+\mu},\qquad
+ x_{-2}=1-\frac{1}{\mu(1+\mu)} .
+\]
+Then \(F(x_{-1})=x_0\) and \(F(x_{-2})=x_{-1}\).
+On \([x_0,x_{-2}]\), the graph of \(F^2\) has height \(x_0\) at both
+ends and reaches \(\mu/2\) at its peak. On \([x_{-1},x_0]\) the
+corresponding tent is inverted. The ratio of the height to the base
+length of the right-hand tent is
+\[
+ \frac{\mu/2-x_0}{x_{-2}-x_0}=\frac{\mu^2}{2}.
+\]
+Rescaling \([x_0,x_{-2}]\) to \([0,1]\) thus gives a tent map of
+slope magnitude \(\mu^2\).
+\begin{center}
+\includegraphics[width=.76\textwidth]{lecture24/tent-second-iterate.png}\\
+{\footnotesize Source: Lecture24.pdf, p.~2 (the smaller tent in \(F^2\)).}
+\end{center}
+
+\noindent If \(\mu>\sqrt{2}\), the smaller tent has a horseshoe. At
+\(\mu=\sqrt{2}\), its two full branches meet at the turning point.
+When \(1<\mu<\sqrt{2}\), the same construction can be applied to the
+rescaled tent, squaring the slope again. Thus a strict horseshoe
+appears for a suitable iterate whenever \(\mu>1\). The successive
+thresholds \(\mu=2^{1/2^n}\) accumulate at \(1\). In the range
+\(1<\mu<2\), the attracting interval \(J\) from the preceding lecture
+is a single band for \(\mu>\sqrt{2}\). As \(\mu\) decreases through
+the thresholds, the attractor splits into bands separated by gaps.
+For \(0<\mu<1\) all orbits converge to \(0\), and at \(\mu=1\) the
+left branch consists of fixed points.
+
+\newpage
+\noindent\underline{\S 7.7\quad Unimodal maps and Feigenbaum's constant.}
+A unimodal map on \([a,b]\) is a continuous map
+\(F:[a,b]\to[a,b]\) with \(F(a)=F(b)=a\) and a point
+\(c\in(a,b)\) such that \(F\) is strictly increasing on \([a,c]\)
+and strictly decreasing on \([c,b]\).
+\begin{center}
+\includegraphics[width=.31\textwidth]{lecture24/unimodal-map.png}\\
+{\footnotesize Source: Lecture24.pdf, p.~3 (a unimodal map).}
+\end{center}
+
+\noindent The logistic map, \(x_{n+1}=F(x_n)=r x_n(1-x_n)\), models
+population growth. On \([0,1]\) it is a parabola with maximum \(r/4\)
+at \(x_m=1/2\), and it maps the interval into itself for \(0<r\leq 4\).
+For \(0<r<1\), \(F(x)<x\) for \(x>0\), so the population converges
+to the stable fixed point \(0\). At \(r=1\) the multiplier at \(0\)
+is \(1\), and positive orbits still decrease to \(0\).
+For \(r>1\), the nonzero fixed point is \(x^*=(r-1)/r\). Its
+multiplier is
+\[
+ F'(x^*)=r(1-2x^*)=2-r.
+\]
+It is stable for \(1<r<3\). At \(r_1=3\) the multiplier reaches
+\(-1\) and the fixed point undergoes a period-doubling bifurcation
+of \(F\), corresponding to a pitchfork bifurcation of \(F^2\).
+\begin{center}
+\includegraphics[height=.25\textheight]{lecture24/logistic-fixed-points.png}
+\qquad
+\includegraphics[height=.25\textheight]{lecture24/logistic-first-doubling.png}\\
+{\footnotesize Source: Lecture24.pdf, pp.~3--4 (fixed points and the first doubling).}
+\end{center}
+
+\newpage
+\noindent For \(r>3\), the points \(p,q\) of the new 2-cycle satisfy
+\[
+ F^2(x)=r^2x(1-x)\bigl[1-rx(1-x)\bigr]=x .
+\]
+Factoring out the roots \(0\) and \(x^*\) gives
+\[
+ x^2-\frac{r+1}{r}x+\frac{r+1}{r^2}=0,\qquad
+ p,q=\frac{r+1\pm\sqrt{(r-3)(r+1)}}{2r}.
+\]
+The multiplier at either point of the cycle is
+\[
+ (F^2)'(p)=F'(p)F'(q)
+   =r^2\bigl[1-2(p+q)+4pq\bigr]
+   =-r^2+2r+4.
+\]
+It lies between \(-1\) and \(1\) for \(3<r<1+\sqrt{6}\).
+At \(r_2=1+\sqrt{6}\) it reaches \(-1\), and a stable 4-cycle
+emerges.
+\begin{center}
+\includegraphics[width=.32\textwidth]{lecture24/logistic-second-doubling.png}\\
+{\footnotesize Source: Lecture24.pdf, p.~4 (the second period doubling).}
+\end{center}
+
+\noindent The successive bifurcations occur at
+\[
+\begin{array}{c|ccccc}
+ n&1&2&3&4&\infty\\ \hline
+ r_n&3&3.44949\ldots&3.54409\ldots&3.56441\ldots&3.56995\ldots\\
+ \text{new period}&2&4&8&16&\text{unbounded}
+\end{array}
+\]
+Their spacings shrink geometrically. Feigenbaum found the limit
+\[
+ \delta=\lim_{n\to\infty}\frac{r_n-r_{n-1}}{r_{n+1}-r_n}
+       =4.6692\ldots .
+\]
+The same constant occurs in period-doubling cascades for a class of
+smooth unimodal maps with a quadratic maximum. A quartic maximum
+has a different scaling constant, while the tent map has a corner
+at its maximum.
+\begin{center}
+\includegraphics[width=.61\textwidth]{lecture24/cascade-sketch.png}\\
+{\footnotesize Source: Lecture24.pdf, p.~5 (the period-doubling cascade).}
+\end{center}
+
+\newpage
+\noindent\underline{Bifurcation diagrams.}
+In the tent map, increasing \(\mu\) merges the bands of the chaotic
+attractor. There are four bands for \(2^{1/8}<\mu<2^{1/4}\), two for
+\(2^{1/4}<\mu<2^{1/2}\), and one for \(2^{1/2}<\mu\leq 2\).
+The number of bands grows without bound as \(\mu\) decreases to \(1\).
+\begin{center}
+\includegraphics[width=.93\textwidth]{lecture24/tent-bifurcation.png}\\
+{\footnotesize Source: Lecture24.pdf, p.~6 (the tent map).}
+\end{center}
+
+\noindent In the logistic map, increasing \(r\) through the successive
+thresholds of the cascade doubles the number of points in the stable
+cycle. Beyond the accumulation parameter the diagram shows chaotic
+bands and periodic windows.
+\begin{center}
+\includegraphics[width=.73\textwidth]{lecture24/logistic-bifurcation.png}\\
+{\footnotesize Source: Lecture24.pdf, p.~6 (the logistic map).}
+\end{center}
+
+\newpage
+\noindent\underline{Feigenbaum's renormalization theory.}
+Write \(F_r(x)=F(x,r)\), and let \(r_n\) denote the parameter
+at which the stable \(2^n\)-cycle appears. The cycle is
+\emph{superstable} at a parameter \(R_n\) if its multiplier
+\((F_{R_n}^{2^n})'(x_i)\) is zero. Along the cascade
+\(r_n<R_n<r_{n+1}\), since the multiplier varies continuously from
+\(+1\) at birth to \(-1\) at the next doubling. By the chain rule,
+\[
+ (F_r^{2^n})'(x_i)=\prod_{j=0}^{2^n-1}F_r'(F_r^j(x_i)).
+\]
+For a map whose only critical point is its maximum \(x_m\), this
+vanishes exactly when the cycle passes through \(x_m\).
+
+\medskip
+\noindent Convergence near a superstable cycle is very fast. For
+example, at a superstable fixed point \(x^*\), write \(x_k=x^*+e_k\).
+For a smooth map, Taylor expansion gives
+\[
+ e_{k+1}=\tfrac12 F_r''(x^*)e_k^2+O(e_k^3).
+\]
+When the quadratic coefficient is nonzero, iterating the leading
+term squares the error at each step. The same calculation applies
+to the return map of a superstable cycle.
+\begin{center}
+\includegraphics[width=.74\textwidth]{lecture24/superstable-cycles.png}\\
+{\footnotesize Source: Lecture24.pdf, p.~7 (superstable fixed point and 2-cycle).}
+\end{center}
+
+\noindent The graphs of the return maps at \(R_0\) and \(R_1\) show
+similar shapes near \(x_m\) after rescaling. In coordinates
+\(X=x-x_m\), define
+\[
+ G_n(X)=F_{R_n}^{2^n}(x_m+X)-x_m .
+\]
+Rescaling both axes by a negative factor \(\alpha\), with
+\(|\alpha|>1\), gives \(G_0(X)\approx \alpha G_1(X/\alpha)\).
+The sign change accounts for the reversal of the local graph.
+\begin{center}
+\includegraphics[width=.51\textwidth]{lecture24/renormalization-boxes.png}\\
+{\footnotesize Source: Lecture24.pdf, p.~8 (the rescaled local graphs).}
+\end{center}
+
+\newpage
+\noindent The repeated rescaling multiplies \(X\) and the output by
+\(\alpha^n\). In the quadratic case Feigenbaum found numerically that
+the rescaled graphs approach a universal shape
+\[
+ g(X)=\lim_{n\to\infty}\alpha^n G_n\!\left(\frac{X}{\alpha^n}\right),
+ \qquad \alpha=-2.5029\ldots ,
+\]
+with a normalization of the spatial scale. Maps with a higher-order
+maximum give a different scaling. The same \(\alpha\) appears in
+the bifurcation diagram. Let \(d_n\) be the signed displacement
+from \(x_m\) to the point halfway around the superstable \(2^n\)-cycle
+at \(R_n\). Then \(d_n/d_{n+1}\to\alpha\). The corresponding ratios
+of successive parameter spacings approach \(\delta\).
+See Strogatz, \S 10.7, for the renormalization construction.
+\begin{center}
+\includegraphics[width=.73\textwidth]{lecture24/feigenbaum-scaling.png}\\
+{\footnotesize Source: Lecture24.pdf, p.~8 (parameter and spatial scaling).}
+\end{center}
+
+\begin{center}
+\textbf{End of lecture 24}
+\end{center}
+
 \end{document}
 
