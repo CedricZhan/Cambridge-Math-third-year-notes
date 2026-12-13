@@ -4341,11 +4341,111 @@ Devaney if
 \end{center}
 
 \newpage
-\noindent Let \(F:I\to I\) be continuous on an interval and let
+\noindent\underline{Horseshoes and geometric chaos.}
+In the open-interval formulation, \(F:I\to I\) has a horseshoe if
+there is an open interval \(J\subseteq I\) and disjoint open sets
+\(K_0,K_1\subseteq J\) such that \(F(K_0)=F(K_1)=J\).
+For continuous interval maps one can also use disjoint closed
+subintervals of a closed \(J\) whose images cover \(J\).
+The map is geometrically chaotic (G-chaotic) if an iterate \(F^n\),
+with \(n\geq 1\), has a horseshoe.
+\begin{center}
+\includegraphics[width=.32\textwidth]{lecture22/horseshoe.png}\\
+{\footnotesize Source: Lecture22.pdf, p.~1 (the two branches of a horseshoe).}
+\end{center}
+
+\noindent\underline{\S 7.2\quad Sawtooth map.}
+The sawtooth map, also called the Bernoulli map, is \(F(x)=2x\bmod 1\)
+on \([0,1)\). In binary it removes the first digit:
+\[
+ .a_1a_2a_3\cdots\longmapsto .a_2a_3a_4\cdots .
+\]
+Use the terminating expansion at dyadic rationals.
+Taking \(J=(0,1)\), \(K_0=(0,\tfrac12)\) and \(K_1=(\tfrac12,1)\)
+gives a horseshoe for \(F\) itself.
+\begin{center}
+\includegraphics[width=.29\textwidth]{lecture22/sawtooth-map.png}\\
+{\footnotesize Source: Lecture22.pdf, p.~1 (the sawtooth map).}
+\end{center}
+
+\noindent The map also satisfies Devaney's three conditions.
+\begin{enumerate}
+\item \emph{Sensitive dependence.} Given \(x\) and \(\varepsilon>0\),
+  choose \(n\) with \(2^{-(n+1)}<\varepsilon\). Flip the
+  \((n+1)\)-st binary digit of \(x\) to get \(y\). Then
+  \(\lvert x-y\rvert=2^{-(n+1)}\) but
+  \(\lvert F^n(x)-F^n(y)\rvert=\tfrac12\).
+\item \emph{Topological transitivity.} Take \(u\in U\) and \(v\in V\)
+  in nonempty open sets. Follow the first \(N\) binary digits of
+  \(u\) with the digits of \(v\) to obtain \(u_N\). For sufficiently
+  large \(N\), \(u_N\in U\) and \(F^N(u_N)=v\in V\).
+\item \emph{Dense periodic points.} Repeat the first \(N\) digits
+  of \(w\in[0,1)\) to obtain a point with period dividing \(N\)
+  that approaches \(w\) as \(N\) increases. Take \(N\) large
+  enough that the prefix contains a zero, so the repeated expansion
+  represents a point in \([0,1)\).
+\end{enumerate}
+
+\newpage
+\noindent\underline{\S 7.3\quad Horseshoes and the shift map.}
+Consider the case of two disjoint closed intervals \(I_0,I_1\subseteq I\)
+such that each branch \(F|_{I_i}\) maps \(I_i\) continuously and
+strictly monotonically onto \(I\). Write \(g_i:I\to I_i\) for the
+inverse branches. The points whose orbits stay in these branches form
+the closed set
+\[
+ \Lambda=\bigcap_{k\geq 0} F^{-k}(I_0\cup I_1).
+\]
+Forward iteration preserves \(\Lambda\), and every \(x\in\Lambda\)
+has a preimage \(g_i(x)\in\Lambda\) on either branch. Thus
+\(F(\Lambda)=\Lambda\).
+\begin{center}
+\includegraphics[height=.21\textheight]{lecture22/two-branches.png}
+\qquad
+\includegraphics[height=.21\textheight]{lecture22/iterated-preimages.png}\\
+{\footnotesize Source: Lecture22.pdf, p.~3 (the branches and their iterated preimages).}
+\end{center}
+
+\noindent For \(x\in\Lambda\), set \(a_n=i\) if \(F^{n-1}(x)\in I_i\).
+An itinerary \((a_1,a_2,\ldots)\) specifies nested closed intervals
+\[
+ I_{a_1\cdots a_n}=g_{a_1}\circ\cdots\circ g_{a_n}(I),
+\]
+so every binary sequence occurs. If the inverse branches are
+uniformly contracting, each nested intersection is a singleton.
+The set \(\Lambda\) is then a Cantor set, and the itinerary gives
+a topological conjugacy between \(F|_\Lambda\) and the one-sided
+binary shift, since applying \(F\) deletes the first symbol:
+\[
+ (a_1,a_2,a_3,\ldots)\longmapsto(a_2,a_3,a_4,\ldots).
+\]
+For example, if both inverse branches have Lipschitz constant at
+most \(\rho<\tfrac12\), the total length at level \(n\) is bounded
+by \((2\rho)^n|I|\), so \(\Lambda\) has measure zero.
+
+\medskip
+\noindent The shift is sensitive and topologically transitive, and
+its periodic sequences are dense, by the same finite-prefix
+arguments as for the sawtooth map. In the contracting case, the
+conjugacy gives Devaney chaos on \(\Lambda\). For a horseshoe
+of an iterate, this describes that iterate on its invariant set.
+
+\newpage
+\noindent\underline{\S 7.4\quad Period 3 implies chaos.}
+If a continuous interval map \(F\) has a 3-cycle, then \(F^2\)
+has a horseshoe and \(F\) is geometrically chaotic.
+
+\medskip
+\noindent\underline{Proof.}
+Let \(F:I\to I\) be continuous on an interval and let
 \(x_1<x_2<x_3\) be a 3-cycle. After reflecting the interval if necessary,
 we may take \(F(x_1)=x_2\), \(F(x_2)=x_3\) and \(F(x_3)=x_1\).
 By the intermediate value theorem, \(F(z)=z\) for some
 \(z\in(x_2,x_3)\).
+\begin{center}
+\includegraphics[width=.25\textwidth]{lecture22/three-cycle.png}\\
+{\footnotesize Source: Lecture22.pdf, p.~4 (the order of the three points).}
+\end{center}
 
 \medskip
 \noindent Since \(F(x_1)=x_2<z<F(x_2)=x_3\), the intermediate value
@@ -4373,6 +4473,10 @@ intervals, there is a closed interval \(K\subseteq U\) with \(F(K)=V\).
 \begin{center}
 \includegraphics[width=.30\textwidth]{lecture23/interval-image.png}\\
 {\footnotesize Source: Lecture23.pdf, p.~1 (an interval mapping onto \(V\)).}
+\end{center}
+
+\begin{center}
+\textbf{End of lecture 22}
 \end{center}
 
 \newpage
